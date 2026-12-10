@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goated: score how you move</title>
+<meta name="description" content="A one-minute walk scan that scores your movement out of 100, shows your weakest link and gives you drills to fix it. For athletes and anyone who moves. Join the waitlist.">
+<meta name="theme-color" content="#0b0a08">
+<link rel="canonical" href="https://joingoated.com/">
+<meta property="og:url" content="https://joingoated.com/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://joingoated.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Goated: score how you move">
+<meta property="og:description" content="A one-minute walk scan that scores your mechanics out of 100. Climb from Kid to GOAT.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Cpath d='M28 20C26 13 21 8 12 6c6 3 10 8 11 15zM36 20c2-7 7-12 16-14-6 3-10 8-11 15z' fill='%23f2b23e'/%3E%3Cpath d='M21 19h22l4 10-4 17-5 10H26l-5-10-4-17z' fill='%23f1e9d8'/%3E%3Cpath d='M32 22l3 4-3 4-3-4z' fill='%23f2b23e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@1,700;1,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* hallmark: custom (by request) | genre: atmospheric | shape: movement lab, product stage | signature: the live scan model and the score ruler beside it */
+/* critique: brass gold on warm black with one bone section, contour lines for the climb, data set in mono, every app screen a real capture */
+/* waive 47a: phone frames are drawn because the user asked for phone mockups */
+:root{
+  --bg:#0b0a08; --bg-2:#110f0c; --panel:#15130f; --line:rgba(247,241,227,.09); --line-2:rgba(247,241,227,.16);
+  --ink:#f5efe2; --ink-2:#aea595; --ink-3:#7b7364;
+  --bone:#ece4d3; --bone-2:#e2d8c3; --bone-ink:#17130d; --bone-ink-2:#5b5244; --bone-line:rgba(23,19,13,.14);
+  --gold:#f0ad3c; --gold-2:#d38f1f; --gold-hi:#ffd27a; --gold-ink:#170f03; --gold-soft:rgba(240,173,60,.12); --gold-line:rgba(240,173,60,.38); --topo:rgba(240,173,60,.13);
+  --good:#4ad48a; --mid:#f0a020; --bad:#ef4b3a;
+  --t-kid:#c9c4be; --t-yearling:#8fc1ff; --t-billy:#6fdc9e; --t-mountain:#ffc83d; --t-goat:#f0ad3c;
+  --phone:#050505; --phone-edge:#34302a; --status:#000; --app-bg:#0b0b0d; --app-card:#18181c; --app-track:#25252a; --night-ink:#f7f4f1; --night-soft:#aaa29c; --glass:rgba(16,14,11,.78);
+  --scan-bg-top:#15110b; --scan-bg-bot:#060504; --scan-floor:rgba(240,173,60,.14); --scan-floor-hi:rgba(240,173,60,.36);
+  --body-hi:#3d3529; --body-mid:#211d17; --body-lo:#0d0b09; --body-rim:rgba(240,173,60,.6); --body-sep:rgba(0,0,0,.5); --body-edge:rgba(255,210,130,.5); --floor-glow:rgba(240,173,60,.16);
+  --bone-ink-3:#8a7f6c; --scan-bone:#ece4d3;
+  --joint:#fff4dc; --joint-ring:#f0ad3c; --print:rgba(240,173,60,.26); --print-edge:rgba(240,173,60,.7);
+  --lab-bg:rgba(10,9,7,.88); --lab-ink:#f7f1e3; --lab-line:rgba(240,173,60,.6); --sweep:rgba(240,173,60,.26); --ref:rgba(247,241,227,.42);
+  --shadow:rgba(0,0,0,.7); --focus:#ffd27a; --focus-on-bone:#17130d;
+  --font-display:"Barlow Condensed","Arial Narrow",sans-serif; --font-body:"Barlow",system-ui,sans-serif; --font-data:"IBM Plex Mono",ui-monospace,monospace;
+  --step--1:clamp(14px,.9vw,15px); --step-0:17px; --step-1:clamp(19px,1.35vw,21px); --step-2:clamp(34px,4vw,56px); --step-3:clamp(50px,6.6vw,96px);
+  --radius:12px; --wrap:1200px; --ease-out:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--step-0)/1.55 var(--font-body);-webkit-font-smoothing:antialiased;caret-color:var(--gold)}
+::selection{background:var(--gold);color:var(--gold-ink)}
+img,svg,canvas{display:block;max-width:100%}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{font-family:var(--font-display);font-style:italic;font-weight:800;line-height:.92;letter-spacing:-.005em;margin:0;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+h2{font-size:var(--step-2)}
+h3{font-size:clamp(26px,2.2vw,34px)}
+.hl{color:var(--gold)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.bone :focus-visible{outline-color:var(--focus-on-bone)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-80px;z-index:60;padding:10px 16px;background:var(--gold);color:var(--gold-ink);border-radius:var(--radius);font-weight:700;text-decoration:none}
+.skip:focus-visible{top:12px}
+.wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
+.topo{position:absolute;pointer-events:none;color:var(--topo)}
+#topo path{fill:none;stroke:currentColor;stroke-width:1.1;vector-effect:non-scaling-stroke}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:0;border-radius:10px;background:var(--gold);color:var(--gold-ink);font:700 var(--step-0)/1 var(--font-body);text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color 160ms var(--ease-out),transform 160ms var(--ease-out)}
+.btn:hover{background:var(--gold-hi)}
+.btn:active{transform:scale(.97)}
+.btn[aria-busy=true]{opacity:.7;cursor:progress}
+.btn.sm{min-height:42px;padding:0 18px;font-size:15px}
+
+/* phone frame */
+.phone{position:relative;width:var(--pw,300px);aspect-ratio:390/888;flex:none;margin:0;padding:calc(var(--pw,300px) * .03);border-radius:calc(var(--pw,300px) * .15);background:var(--phone);box-shadow:inset 0 0 0 2px var(--phone-edge),0 0 0 1px var(--line),0 60px 100px -40px var(--shadow)}
+.screen{position:relative;height:100%;border-radius:calc(var(--pw,300px) * .12);overflow:hidden;background:var(--status);display:grid;grid-template-rows:auto minmax(0,1fr)}
+.status{position:relative;z-index:3;height:calc(var(--pw,300px) * .118);display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--pw,300px) * .075) 0 calc(var(--pw,300px) * .09);color:var(--night-ink);font:600 calc(var(--pw,300px) * .043)/1 var(--font-body)}
+.status::before{content:"";position:absolute;left:50%;top:calc(var(--pw,300px) * .03);width:31%;height:calc(var(--pw,300px) * .085);transform:translateX(-50%);border-radius:999px;background:var(--phone)}
+.status svg{height:calc(var(--pw,300px) * .038);width:auto}
+.screen>img{width:100%;height:100%;object-fit:cover;object-position:top}
+
+/* the live demo inside a phone: scan, crunch, result */
+.app{position:relative;background:var(--app-bg);color:var(--night-ink);font-size:calc(var(--pw) * .042)}
+.pn{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 420ms var(--ease-out),visibility 0s 420ms}
+.demo[data-phase=scan] .p-scan,.demo[data-phase=crunch] .p-crunch,.demo[data-phase=result] .p-result{opacity:1;visibility:visible;transition:opacity 420ms var(--ease-out),visibility 0s}
+.p-scan canvas{position:absolute;inset:0;width:100%;height:100%}
+.segs{position:absolute;left:6%;right:6%;top:1.2%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4%}
+.segs i{height:calc(var(--pw) * .011);border-radius:9px;background:var(--app-track)}
+.segs i.on{background:var(--gold)}
+.banner{position:absolute;left:5%;right:5%;top:4.4%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(var(--pw) * .035);align-items:center;background:var(--glass);border:1px solid var(--line);border-radius:calc(var(--pw) * .055);padding:calc(var(--pw) * .03) calc(var(--pw) * .04);backdrop-filter:blur(6px)}
+.banner .goat{width:calc(var(--pw) * .13);height:calc(var(--pw) * .137)}
+.banner b{display:block;font:italic 800 calc(var(--pw) * .075)/1 var(--font-display)}
+.banner small{display:block;margin-top:2px;color:var(--night-soft);font-size:calc(var(--pw) * .042)}
+.readout{position:absolute;left:5%;right:5%;bottom:3.5%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--pw) * .02)}
+.readout span{background:var(--glass);border:1px solid var(--line);border-radius:calc(var(--pw) * .04);padding:calc(var(--pw) * .022) calc(var(--pw) * .03)}
+.readout small{display:block;color:var(--night-soft);font-size:calc(var(--pw) * .034)}
+.readout b{display:block;font:500 calc(var(--pw) * .056)/1.1 var(--font-data);color:var(--night-ink)}
+.p-crunch{display:grid;place-content:center;justify-items:center;gap:calc(var(--pw) * .05);text-align:center;background:radial-gradient(70% 50% at 50% 45%,var(--gold-soft),transparent)}
+.p-crunch .goat{width:calc(var(--pw) * .42);height:calc(var(--pw) * .44)}
+.p-crunch b{font:italic 800 calc(var(--pw) * .085)/1 var(--font-display)}
+.cbar{width:calc(var(--pw) * .5);height:calc(var(--pw) * .014);border-radius:9px;background:var(--app-track);overflow:hidden}
+.cbar i{display:block;height:100%;background:var(--gold);transform-origin:left;transform:scaleX(var(--k,0))}
+.p-result{padding:calc(var(--pw) * .05) calc(var(--pw) * .055) 0;display:flex;flex-direction:column;align-items:center}
+.r-when{color:var(--night-soft);font-size:calc(var(--pw) * .04)}
+.ring{position:relative;width:calc(var(--pw) * .56);aspect-ratio:1;margin-top:calc(var(--pw) * .03)}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .val{transition:stroke-dashoffset 1400ms var(--ease-out)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:italic 800 calc(var(--pw) * .25)/1 var(--font-display)}
+.ring .goat{position:absolute;right:-16%;bottom:-2%;width:40%;height:auto}
+.r-pill{margin-top:calc(var(--pw) * .025);background:var(--t-billy);color:var(--gold-ink);font:italic 800 calc(var(--pw) * .055)/1 var(--font-display);padding:calc(var(--pw) * .018) calc(var(--pw) * .04);border-radius:999px}
+.r-chips{display:flex;gap:calc(var(--pw) * .02);margin-top:calc(var(--pw) * .03)}
+.r-chips span{background:var(--app-card);border-radius:999px;padding:calc(var(--pw) * .018) calc(var(--pw) * .035);font-weight:700;font-size:calc(var(--pw) * .036)}
+.r-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--pw) * .025);width:100%;margin-top:calc(var(--pw) * .045)}
+.r-cards div{background:var(--app-card);border-radius:calc(var(--pw) * .04);padding:calc(var(--pw) * .035)}
+.r-cards small{display:block;font-size:calc(var(--pw) * .034);color:var(--night-soft)}
+.r-cards b{display:block;font:italic 800 calc(var(--pw) * .09)/1.05 var(--font-display);color:var(--c)}
+.r-cards i{display:block;height:calc(var(--pw) * .012);border-radius:9px;background:var(--app-track);overflow:hidden;margin-top:calc(var(--pw) * .015)}
+.r-cards i::after{content:"";display:block;height:100%;background:var(--c);transform-origin:left;transform:scaleX(calc(var(--s) / 100));transition:transform 900ms var(--ease-out) 300ms}
+.js .demo:not(.is-shown) .r-cards i::after{transform:scaleX(0);transition:none}
+.r-cards em{display:block;font-style:normal;font-size:calc(var(--pw) * .03);color:var(--night-soft);margin-top:calc(var(--pw) * .012)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color 200ms}
+.nav.is-stuck{border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:70px}
+.brand{display:flex;align-items:center;gap:8px;font:italic 800 26px/1 var(--font-display);text-decoration:none}
+.brand .goat{width:32px;height:34px}
+.nav nav{display:flex;gap:30px}
+.nav nav a{color:var(--ink-2);text-decoration:none;font-weight:500;font-size:15px;transition:color 160ms}
+.nav nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{position:relative;padding:clamp(24px,4vw,56px) 0 clamp(48px,6vw,88px);isolation:isolate;overflow:hidden}
+.hero .topo{z-index:-1;right:-8%;top:-12%;width:min(1100px,95vw)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,5vw,72px);align-items:center}
+.kicker{color:var(--ink-2);font-size:var(--step-1)}
+.hero h1{font-size:var(--step-3);margin-top:16px}
+.hero h1 span{display:block}
+.lede{margin-top:22px;font-size:var(--step-1);color:var(--ink-2);max-width:32ch}
+.signup{margin-top:30px;max-width:520px}
+.signup label{display:block;font-weight:600;margin-bottom:10px}
+.signup-row{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line-2);padding:5px;border-radius:14px;transition:border-color 160ms}
+.signup-row:focus-within{border-color:var(--gold);outline:3px solid var(--gold-line);outline-offset:2px}
+.signup input{flex:1;min-width:0;min-height:50px;border:0;border-radius:10px;padding:0 16px;font:500 var(--step-0)/1 var(--font-body);color:var(--ink);background:transparent;outline:0}
+.signup input::placeholder{color:var(--ink-3)}
+.help{min-height:1.4em;margin-top:10px;font-weight:600;font-size:var(--step--1);color:var(--gold-hi)}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;padding:0;list-style:none;color:var(--ink-2);font-size:var(--step--1)}
+.ticks li{display:flex;align-items:center;gap:7px}
+.ticks svg{width:15px;height:15px;color:var(--gold)}
+.done{display:none;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--gold-line);border-radius:14px;padding:14px 18px;max-width:520px}
+.done .goat{width:52px;height:55px;flex:none}
+.done b{display:block;font:italic 800 26px/1 var(--font-display);color:var(--gold-hi)}
+.done span{color:var(--ink-2)}
+.signup.is-done form{display:none}
+.signup.is-done .done{display:flex}
+
+.hero-demo{display:flex;align-items:stretch;gap:clamp(14px,1.6vw,22px)}
+.hero-demo .phone{--pw:clamp(250px,23vw,300px)}
+.ruler{position:relative;width:118px;margin:80px 0 60px}
+.ruler ol{list-style:none;margin:0;padding:0;position:absolute;inset:0}
+.ruler .seg{position:absolute;right:-2px;left:0;bottom:calc(var(--a) * 1%);height:calc((var(--b) - var(--a)) * 1%);display:flex;align-items:center;justify-content:flex-end;padding-right:16px;border-right:3px solid var(--c)}
+.ruler .seg+.seg{box-shadow:inset 0 -1px 0 var(--bg)}
+.ruler .seg b{font:italic 800 15px/1 var(--font-display);color:var(--c)}
+.ruler .end{position:absolute;right:12px;font:400 11px/1 var(--font-data);color:var(--ink-3)}
+.ruler .end.top{top:-18px}.ruler .end.bot{bottom:-18px}
+.ruler .minor{position:absolute;top:0;bottom:0;right:4px;width:5px;background:repeating-linear-gradient(to top,var(--line-2) 0 1px,transparent 1px 5%)}
+.ruler .mark{position:absolute;inset:0;transform:translateY(calc((100 - var(--v,0)) * 1%));transition:transform 1400ms var(--ease-out)}
+.ruler .mark span{position:absolute;right:2px;top:0;transform:translateY(-50%);display:flex;align-items:center;gap:5px}
+.ruler .mark i{width:0;height:0;border-block:6px solid transparent;border-left:9px solid var(--gold)}
+.ruler .mark em{font:500 13px/1 var(--font-data);font-style:normal;color:var(--gold-ink);background:var(--gold);padding:4px 6px;border-radius:5px;white-space:nowrap;opacity:var(--o,0);transition:opacity 300ms}
+
+/* spec strip */
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-block:1px solid var(--line)}
+.spec div{padding:26px 24px;border-left:1px solid var(--line)}
+.spec div:first-child{border-left:0;padding-left:0}
+.spec dt{color:var(--ink-3);font:400 13px/1.3 var(--font-data)}
+.spec dd{margin:10px 0 0;font:italic 800 clamp(34px,3.4vw,48px)/1 var(--font-display);color:var(--gold)}
+
+/* sections */
+.sec{padding:clamp(64px,8vw,112px) 0}
+.head{max-width:680px;margin-bottom:clamp(32px,4vw,56px)}
+.head p{margin-top:18px;color:var(--ink-2);font-size:var(--step-1)}
+.bone{background:var(--bone);color:var(--bone-ink)}
+.bone .head p,.bone p{color:var(--bone-ink-2)}
+
+/* the lab: big live model with the seven checks */
+.lab-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.stage{position:relative;aspect-ratio:5/6;border-radius:18px;overflow:hidden;border:1px solid var(--line-2);background:var(--scan-bg-bot)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage-read{position:absolute;left:22px;top:20px;right:22px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;pointer-events:none}
+.stage-read b{display:block;font:italic 800 clamp(26px,2.4vw,34px)/1 var(--font-display)}
+.stage-read span{display:block;margin-top:6px;font:500 14px/1.2 var(--font-data);color:var(--gold)}
+.stage-read small{font:400 12px/1.4 var(--font-data);color:var(--ink-3);text-align:right}
+.checks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.checks button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;padding:15px 4px;border-bottom:1px solid var(--line);cursor:pointer;color:var(--ink-2);transition:color 200ms}
+.checks button:hover{color:var(--ink)}
+.checks button:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.checks .n{font:400 12px/1 var(--font-data);color:var(--ink-3)}
+.checks .t{font-weight:600;font-size:var(--step-1)}
+.checks .v{font:500 14px/1 var(--font-data);color:var(--ink-3)}
+.checks .d{grid-column:2 / 4;font-size:var(--step--1);color:var(--ink-3);display:none}
+.checks button[aria-pressed=true]{color:var(--ink)}
+.checks button[aria-pressed=true] .n,.checks button[aria-pressed=true] .v{color:var(--gold)}
+.checks button[aria-pressed=true] .d{display:block}
+
+/* who it's for */
+.who{list-style:none;margin:0;padding:0;border-top:1px solid var(--bone-line)}
+.who li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid var(--bone-line)}
+.who h3{font-size:clamp(34px,3.6vw,52px)}
+.who p{font-size:var(--step-1);max-width:34ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.tags span{font:500 13px/1 var(--font-data);border:1px solid var(--bone-line);background:var(--bone-2);padding:8px 10px;border-radius:7px;color:var(--bone-ink)}
+
+/* how */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.steps li{display:flex;flex-direction:column;border-top:1px solid var(--line-2);padding-top:22px}
+.steps .n{font:500 13px/1 var(--font-data);color:var(--gold)}
+.steps h3{margin-top:14px}
+.steps p{margin-top:10px;color:var(--ink-2);max-width:32ch}
+.steps .phone{--pw:clamp(220px,19vw,250px);margin-top:30px;align-self:center}
+
+/* train */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
+.shot{display:grid;place-items:center;position:relative;isolation:isolate}
+.shot .phone{--pw:clamp(250px,23vw,290px)}
+.shot .topo{z-index:-1;inset:-10% -20%;width:140%;height:120%}
+.list{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.list .n{font:500 13px/1.7 var(--font-data);color:var(--gold)}
+.list b{font-weight:700}
+.list p{grid-column:2;color:var(--ink-2)}
+
+/* climb */
+.climb-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-bottom:clamp(64px,7vw,90px)}
+.peak{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;height:clamp(320px,34vw,420px)}
+.peak li{position:relative;height:calc(var(--h) * 1%);background:linear-gradient(180deg,var(--bone-2),transparent);border-top:3px solid var(--c);border-radius:4px 4px 0 0;padding:16px 16px 0;display:flex;flex-direction:column;gap:6px}
+.peak b{font:italic 800 clamp(22px,2.2vw,32px)/1 var(--font-display)}
+.peak small{font:400 13px/1 var(--font-data);color:var(--bone-ink-2)}
+.peak .you{position:absolute;left:12px;top:-44px;font:500 13px/1 var(--font-data);background:var(--bone-ink);color:var(--bone);padding:7px 9px;border-radius:6px;white-space:nowrap}
+.peak .crown{position:absolute;right:12px;top:-74px;width:64px;height:auto}
+.climb-note{color:var(--bone-ink-2);max-width:34ch}
+
+/* faq */
+.faq{display:grid;max-width:860px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 2px;font-weight:600;font-size:var(--step-1);cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{width:18px;height:18px;flex:none;color:var(--gold);transition:transform 200ms var(--ease-out)}
+.faq details[open] summary svg{transform:rotate(45deg)}
+.faq details p{padding:0 2px 24px;color:var(--ink-2);max-width:64ch}
+
+/* close */
+.close{position:relative;overflow:hidden;isolation:isolate;padding:clamp(72px,9vw,128px) 0;border-top:1px solid var(--line)}
+.close .topo{z-index:-1;left:50%;top:50%;width:min(1400px,140vw);transform:translate(-50%,-50%)}
+.close-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center}
+.close h2{font-size:var(--step-3)}
+.goat-big{width:clamp(150px,17vw,220px);height:auto}
+
+footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--ink-3);font-size:var(--step--1)}
+footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:start}
+footer .brand{color:var(--ink);font-size:22px}
+footer .brand .goat{width:26px;height:28px}
+footer p{max-width:62ch}
+footer nav{display:flex;gap:20px}
+footer nav a{color:var(--ink-2);text-decoration:none}
+footer nav a:hover{color:var(--ink)}
+
+.dock{display:none}
+.goat{display:block;overflow:visible}
+.goat .m{display:none}
+.goat.happy .m-happy,.goat.chill .m-chill,.goat.focus .m-focus,.goat.wow .m-wow{display:inline}
+
+.js [data-enter]{opacity:0;transform:translateY(14px)}
+.js.is-ready [data-enter]{opacity:1;transform:none;transition:opacity 800ms var(--ease-out),transform 800ms var(--ease-out);transition-delay:calc(var(--i,0) * 70ms)}
+
+@media (max-width:1020px){
+  .nav nav{display:none}
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-demo{justify-content:center}
+  .lab-grid,.split{grid-template-columns:minmax(0,1fr)}
+  .split .shot{order:-1}
+  .who li{grid-template-columns:minmax(0,1fr);gap:10px}
+  .tags{justify-content:flex-start}
+  .steps{grid-template-columns:minmax(0,1fr);gap:48px}
+  .spec{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .spec div:nth-child(3){border-left:0;padding-left:0}
+  .spec div:nth-child(n+3){border-top:1px solid var(--line)}
+  .climb-head,.close-grid{grid-template-columns:minmax(0,1fr)}
+  .goat-big{width:120px;grid-row:1}
+  footer .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:620px){
+  .nav .btn{display:none}
+  .signup-row{flex-direction:column;padding:6px}
+  .signup-row .btn{width:100%}
+  .hero-demo .phone{--pw:min(250px,62vw)}
+  .ruler{width:64px}
+  .ruler .seg b{display:none}
+  .stage{aspect-ratio:4/5}
+  .spec div{padding:20px 14px}
+  .peak{gap:5px;height:300px}
+  .peak li{padding:10px 6px 0}
+  .peak b{font-size:17px}
+  .peak small{font-size:10.5px}
+  .peak .you{left:2px;font-size:11px}
+  .peak .you .long{display:none}
+  .peak .crown{width:44px;top:-54px;right:2px}
+  .dock{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;justify-content:space-between;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:14px;background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line-2);backdrop-filter:blur(12px);box-shadow:0 20px 40px -10px var(--shadow);transform:translateY(140%);transition:transform 320ms var(--ease-out)}
+  .dock.is-on{transform:none}
+  .dock span{font:italic 800 20px/1 var(--font-display)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:1ms!important;animation-duration:1ms!important}
+  .js [data-enter]{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="topo" viewBox="0 0 1200 900"><path d="M836 400L837 403L837 406L836 408L835 411L833 414L831 416L828 418L825 420L822 422L819 424L817 426L814 427L811 429L808 430L806 432L803 433L800 435L798 436L795 437L792 438L789 440L786 440L783 441L780 442L777 443L773 443L770 444L767 444L763 445L760 445L757 445L753 445L750 445L746 444L743 443L740 442L737 441L734 440L732 439L729 437L727 436L724 434L722 433L719 431L717 430L714 429L711 428L708 426L706 425L703 423L701 421L699 419L698 417L696 414L696 412L695 410L695 407L695 405L695 402L696 400L695 398L695 395L695 393L695 390L694 388L694 385L694 382L694 380L694 377L695 374L697 371L698 369L701 367L703 365L706 363L710 361L713 360L717 359L721 358L724 357L728 357L732 356L736 356L740 356L743 356L747 357L750 357L754 358L757 358L760 359L763 360L766 361L769 361L772 362L774 363L777 363L780 363L783 364L786 364L790 364L793 365L796 366L799 367L802 368L804 369L807 371L809 372L811 374L813 376L815 378L817 380L819 382L822 384L824 386L827 388L829 390L831 392L833 395L835 397L836 400Z"/><path d="M884 400L885 405L885 409L884 414L881 418L878 422L874 426L870 429L865 433L860 435L855 438L850 441L845 443L841 445L837 448L832 450L828 453L824 455L820 457L816 460L811 462L807 464L802 465L797 466L792 468L786 469L781 469L776 470L771 470L765 471L760 471L755 471L749 471L744 471L739 470L733 469L728 468L723 466L719 464L714 462L710 460L706 458L701 456L697 454L693 452L689 449L684 447L680 445L676 443L672 440L668 437L664 434L661 431L659 427L657 423L656 419L655 415L655 412L655 408L656 404L656 400L656 396L656 392L656 389L655 385L655 380L654 376L654 372L654 367L654 363L656 358L658 354L661 350L665 346L669 343L674 340L680 338L685 336L692 334L698 333L704 332L710 332L716 331L722 331L728 331L733 331L739 331L744 332L750 332L755 333L760 334L765 335L770 336L774 337L779 338L783 339L788 340L793 341L798 341L802 342L807 343L812 344L817 345L822 347L826 349L831 351L835 353L839 356L842 358L846 361L849 364L853 367L857 370L860 373L864 376L868 380L872 383L876 387L879 391L882 396L884 400Z"/><path d="M932 400L933 406L933 413L931 419L928 425L924 430L918 436L912 440L905 445L897 449L890 452L883 456L876 459L870 462L864 465L859 468L853 472L848 475L842 479L836 482L830 485L824 487L817 490L811 492L804 493L796 494L789 495L782 495L774 496L767 496L760 496L753 496L746 496L738 495L731 495L724 494L717 492L710 491L703 489L696 487L690 484L684 482L678 479L672 476L666 473L660 470L654 466L648 463L642 459L637 456L632 452L627 447L623 442L620 437L617 432L616 427L615 421L615 416L615 411L616 405L616 400L617 395L617 390L617 384L616 379L616 373L615 367L614 361L614 355L615 349L617 343L620 337L624 331L629 326L635 322L642 318L650 315L658 313L667 311L675 309L684 308L692 308L700 307L708 307L716 306L724 306L731 306L739 306L746 307L753 307L760 308L767 309L774 311L780 312L786 313L793 315L799 316L805 318L812 319L818 321L825 322L831 324L838 325L844 328L851 330L857 333L863 336L869 339L874 342L879 346L885 350L890 354L895 358L900 363L905 367L911 372L916 377L921 382L925 388L929 394L932 400Z"/><path d="M979 400L981 408L980 416L978 424L974 432L969 439L962 446L953 452L944 457L935 462L925 466L916 470L907 474L899 478L891 482L884 486L877 491L871 495L864 499L857 504L849 508L841 511L833 514L824 516L815 518L806 519L797 520L787 520L778 520L769 520L760 520L751 520L742 519L733 519L724 518L715 518L705 517L696 516L687 514L678 512L669 509L661 506L653 503L645 499L637 495L629 491L622 486L615 482L608 477L601 472L595 466L590 460L585 454L581 448L578 441L576 434L575 427L574 420L574 414L575 407L576 400L577 393L577 387L577 380L577 373L576 366L576 358L575 351L575 343L576 335L579 327L582 320L587 313L594 306L602 301L611 296L621 292L631 290L642 288L653 286L664 285L675 284L685 284L695 283L705 283L715 282L724 282L733 281L742 281L751 281L760 282L769 283L778 284L786 286L794 288L802 290L810 292L818 295L826 297L834 299L842 301L850 304L858 306L867 309L875 311L883 315L891 318L899 322L906 326L914 331L921 335L928 341L935 346L941 352L948 358L955 364L961 370L967 377L972 385L976 392L979 400Z"/><path d="M1026 400L1028 410L1027 420L1024 429L1020 438L1013 447L1004 455L994 463L983 469L972 475L960 480L949 485L938 490L928 495L919 499L910 504L902 509L893 514L885 520L877 525L868 530L858 534L848 538L838 541L827 543L816 544L804 545L793 545L782 544L771 544L760 543L749 543L738 542L728 542L717 542L705 542L694 541L682 540L671 539L659 537L648 535L637 532L626 528L616 523L606 518L597 513L589 507L580 501L573 495L565 488L558 481L552 474L547 466L542 458L539 450L536 442L534 433L533 425L533 417L534 408L535 400L535 392L536 384L537 375L537 367L537 358L536 350L536 340L537 331L539 322L542 312L546 303L552 295L560 287L569 281L580 275L592 271L605 267L619 265L632 263L645 262L658 261L671 261L683 260L694 259L705 258L716 257L727 256L738 256L749 255L760 255L771 256L782 257L792 259L802 261L812 264L822 267L831 271L841 274L850 277L859 281L869 284L878 287L888 290L898 293L909 297L919 301L929 305L939 310L949 315L958 321L967 327L976 333L984 340L992 348L1000 355L1007 364L1013 372L1019 381L1023 390L1026 400Z"/><path d="M1073 400L1074 411L1073 423L1069 434L1063 445L1056 455L1046 465L1035 473L1022 481L1009 488L996 495L982 500L970 506L957 511L946 516L936 522L926 528L916 534L906 540L896 546L886 552L875 557L863 561L851 565L838 567L825 569L812 569L798 569L785 568L773 567L760 566L748 565L735 565L722 565L710 565L696 565L683 565L669 565L654 565L640 563L626 561L612 558L599 554L586 549L575 543L564 536L554 529L545 521L536 513L529 504L521 496L515 487L509 478L504 468L500 459L497 449L494 439L493 429L492 420L492 410L493 400L493 390L494 381L495 371L496 361L496 351L497 341L498 330L500 319L502 309L506 298L511 288L519 278L528 269L539 262L551 255L565 250L580 246L596 243L611 241L627 239L642 239L656 238L670 237L683 236L696 234L709 233L722 231L734 230L747 229L760 228L773 228L786 229L798 231L811 234L823 238L834 242L845 246L856 251L866 255L877 260L887 264L898 268L910 271L922 275L934 279L947 283L959 288L972 293L984 299L996 305L1008 312L1018 320L1028 328L1038 337L1046 347L1054 357L1061 367L1066 378L1070 389L1073 400Z"/><path d="M1119 400L1118 413L1116 426L1112 439L1106 451L1097 463L1087 474L1074 484L1061 493L1046 501L1031 509L1016 516L1002 522L988 528L974 534L962 540L950 547L938 553L927 560L915 566L903 573L891 578L878 583L864 587L849 590L834 592L819 593L804 592L789 591L774 590L760 589L746 588L732 588L717 588L702 588L687 589L671 590L655 591L638 591L621 590L603 588L587 585L571 581L556 575L542 568L529 560L518 551L508 542L499 532L491 521L484 511L478 500L472 489L467 478L462 467L458 456L455 445L452 434L451 423L450 411L450 400L451 389L451 377L453 366L454 355L456 343L458 332L460 320L463 308L467 296L472 284L479 273L487 262L498 252L510 243L524 236L539 230L556 225L573 221L591 219L608 217L625 216L641 215L657 213L672 212L687 210L701 208L716 206L730 204L745 202L760 201L775 201L790 201L805 203L819 207L833 211L846 216L859 221L871 227L882 233L894 239L906 244L918 249L931 253L945 257L959 261L974 266L990 271L1005 276L1020 282L1035 290L1049 298L1062 307L1074 316L1085 327L1094 338L1102 350L1108 362L1113 374L1117 387L1119 400Z"/><path d="M1163 400L1162 415L1158 429L1153 443L1146 457L1137 470L1126 483L1113 494L1098 505L1083 514L1067 523L1051 531L1034 538L1018 545L1003 552L988 559L974 566L961 572L948 579L934 586L920 593L906 599L891 605L876 609L859 612L843 614L826 615L809 615L792 615L776 613L760 612L744 611L728 611L712 611L695 612L678 613L660 615L641 616L621 617L601 617L581 616L561 613L542 609L524 602L508 594L494 585L481 574L471 563L461 551L453 538L446 526L440 513L434 501L429 488L424 476L420 463L415 451L412 438L409 426L408 413L407 400L407 387L408 374L409 361L412 349L415 336L418 323L422 310L427 297L433 284L439 271L448 259L458 247L470 237L483 227L498 218L515 211L533 205L551 201L570 197L589 195L608 193L626 191L644 189L661 187L677 185L694 183L710 180L726 177L743 175L760 173L777 173L794 173L811 175L828 179L843 184L858 189L873 196L886 203L899 210L912 217L925 223L939 229L953 234L969 239L985 244L1002 248L1020 253L1039 259L1057 266L1075 274L1092 283L1107 293L1121 304L1132 316L1142 329L1150 342L1156 356L1160 371L1163 385L1163 400Z"/><path d="M1207 400L1204 416L1199 432L1193 448L1184 463L1175 477L1163 491L1150 504L1136 516L1120 527L1103 538L1085 547L1068 555L1050 563L1033 571L1016 578L1000 585L984 592L968 599L953 606L937 613L921 619L904 625L887 630L869 633L851 636L833 637L814 638L796 637L778 636L760 636L742 635L724 635L706 635L688 637L668 638L648 641L626 643L604 644L581 645L557 644L535 641L513 636L493 629L474 621L458 610L444 598L432 584L423 570L415 556L408 541L402 527L397 512L392 498L387 484L381 470L377 457L372 443L368 429L365 414L363 400L363 386L363 371L366 357L369 342L373 328L378 314L385 300L392 286L400 272L409 259L419 246L431 234L444 222L458 211L474 202L492 193L511 186L530 180L550 176L571 172L591 169L611 167L630 164L649 162L667 159L685 156L704 153L722 150L741 148L760 146L779 145L799 145L818 147L836 151L854 156L871 163L887 170L902 178L917 186L931 194L945 202L960 209L976 215L993 220L1011 225L1031 231L1051 236L1073 242L1094 249L1115 258L1134 268L1152 279L1167 291L1181 305L1191 320L1199 335L1204 351L1207 367L1208 384L1207 400Z"/><path d="M1249 400L1244 418L1238 435L1230 452L1221 468L1211 484L1199 499L1186 514L1172 527L1156 540L1139 552L1121 563L1102 573L1083 582L1063 590L1044 598L1025 605L1007 612L989 619L971 625L953 632L935 638L916 644L897 649L878 653L859 656L839 658L819 659L799 660L780 660L760 660L740 660L721 660L701 661L680 663L658 665L635 667L611 670L586 672L560 673L534 672L508 669L484 664L461 657L440 647L422 635L407 621L394 606L384 590L376 573L369 557L364 540L359 524L354 508L349 493L343 478L338 462L332 447L327 432L323 416L320 400L319 384L319 368L321 352L326 336L332 320L339 305L348 290L357 275L368 261L380 247L392 234L406 221L420 209L436 197L453 186L471 177L490 168L510 161L531 155L552 149L573 145L594 141L615 138L636 135L657 132L677 129L697 126L718 123L739 120L760 118L781 117L803 118L824 120L845 124L864 129L883 136L901 144L918 153L934 162L950 171L966 180L982 187L999 194L1018 201L1038 207L1060 212L1083 218L1107 225L1131 233L1155 242L1177 252L1197 265L1214 279L1228 294L1239 311L1247 328L1252 346L1253 364L1252 382L1249 400Z"/><path d="M1291 400L1284 419L1276 438L1267 456L1257 473L1246 491L1234 507L1221 523L1207 538L1192 553L1175 566L1156 579L1137 590L1116 600L1095 609L1073 618L1052 625L1030 632L1009 638L989 645L968 651L948 656L928 662L907 667L887 671L866 675L845 678L824 681L803 682L781 683L760 684L738 685L717 687L694 688L671 690L647 693L622 696L595 698L568 700L539 701L511 700L482 697L455 692L430 684L406 673L386 660L369 645L355 628L344 610L336 591L329 573L324 554L320 536L315 519L310 502L304 485L298 468L292 452L286 435L281 417L277 400L275 382L275 365L278 347L283 330L291 313L300 296L311 280L324 265L338 250L352 236L367 223L382 209L398 196L415 184L432 172L451 161L470 151L490 142L511 134L533 127L555 121L578 115L600 111L623 107L646 103L668 100L691 97L714 94L737 92L760 90L783 90L807 90L830 93L853 97L875 102L896 110L916 118L935 127L953 137L970 147L988 156L1006 165L1025 173L1045 180L1067 187L1091 193L1116 200L1142 207L1168 216L1194 226L1219 238L1241 251L1260 267L1275 284L1287 302L1294 321L1298 341L1298 361L1296 380L1291 400Z"/><path d="M1332 400L1323 421L1313 440L1303 460L1292 479L1280 497L1269 515L1256 532L1242 549L1227 565L1210 581L1192 595L1171 608L1150 619L1127 629L1103 638L1079 646L1054 652L1030 658L1007 664L984 669L961 674L939 679L917 684L895 689L873 693L851 698L829 701L806 705L783 707L760 710L736 712L712 715L688 717L662 720L636 723L608 725L579 728L549 729L518 730L487 728L457 725L427 719L399 710L374 698L351 684L332 668L317 649L305 630L296 609L289 589L284 569L279 549L275 529L270 511L265 492L258 474L252 456L245 438L239 419L234 400L232 381L232 361L235 342L241 323L250 305L262 288L276 271L292 255L308 240L326 226L343 212L360 198L378 185L395 172L413 159L432 147L451 135L471 123L492 113L514 104L537 96L560 88L585 83L609 77L634 73L659 70L684 67L709 65L735 63L760 62L785 62L811 63L836 66L861 70L885 76L908 83L930 92L951 101L972 111L991 122L1011 132L1031 141L1051 150L1073 158L1097 166L1122 173L1149 181L1177 189L1205 199L1233 210L1260 223L1284 238L1304 255L1321 273L1333 293L1340 314L1343 336L1342 357L1338 379L1332 400Z"/><path d="M1372 400L1361 422L1350 443L1338 464L1326 484L1314 503L1302 522L1290 541L1276 560L1262 578L1245 595L1227 611L1206 625L1183 638L1159 649L1133 659L1106 667L1078 673L1051 679L1025 683L999 687L974 692L950 696L926 701L903 706L880 711L857 716L833 722L809 727L785 732L760 736L734 741L708 744L681 748L653 751L623 754L593 757L562 758L530 759L497 759L464 756L431 752L399 745L369 735L342 723L317 708L297 690L279 670L266 650L255 628L248 606L242 583L237 562L233 541L229 520L223 500L217 480L211 460L204 441L198 420L193 400L190 379L191 358L194 338L201 317L212 298L226 279L242 262L261 245L280 230L300 215L320 201L339 188L358 174L377 160L395 146L414 133L432 119L452 105L473 93L495 81L518 70L543 61L568 53L595 47L622 42L649 38L677 36L705 34L732 33L760 34L788 35L815 37L842 40L869 44L895 50L920 57L945 65L968 75L991 85L1013 95L1035 106L1057 116L1080 126L1104 135L1129 144L1155 153L1184 162L1213 171L1242 182L1272 195L1299 209L1324 225L1346 244L1363 264L1376 285L1384 308L1387 331L1385 354L1380 377L1372 400Z"/><path d="M1411 400L1400 423L1387 446L1374 468L1361 489L1349 510L1336 530L1324 550L1310 570L1296 590L1280 609L1261 626L1240 642L1216 657L1190 669L1162 679L1133 688L1103 694L1072 699L1043 703L1014 706L987 709L960 713L935 717L911 722L887 728L862 735L838 742L813 749L787 757L760 764L732 770L703 775L673 780L642 784L611 787L578 789L544 790L510 790L476 788L441 784L406 779L373 770L341 760L312 746L285 730L262 712L243 691L227 669L215 646L206 622L199 599L194 575L190 552L185 530L180 508L175 486L169 465L163 444L157 422L153 400L151 378L151 356L156 333L164 312L176 291L191 272L210 253L231 236L253 220L275 205L297 191L319 177L339 163L359 149L377 134L396 119L414 103L433 88L454 72L476 58L499 45L525 33L552 23L580 15L609 10L639 6L670 3L700 3L730 3L760 5L790 7L819 10L848 14L877 19L905 25L932 31L959 39L986 48L1011 58L1036 68L1061 78L1085 89L1110 100L1136 110L1162 120L1190 131L1219 142L1249 153L1279 166L1309 180L1337 196L1363 213L1385 233L1403 255L1417 278L1425 302L1428 327L1426 351L1420 376L1411 400Z"/><path d="M1449 400L1438 425L1425 449L1411 472L1397 494L1384 516L1371 538L1358 560L1344 581L1330 602L1314 622L1295 641L1273 659L1248 675L1221 688L1191 700L1159 708L1127 715L1094 719L1061 722L1030 725L1000 727L972 730L945 734L919 739L893 746L868 754L843 763L816 772L789 782L760 791L730 800L698 808L666 814L632 819L597 822L562 823L526 823L490 821L454 818L417 812L382 805L347 795L314 783L282 769L254 752L229 732L207 711L189 688L175 664L164 639L155 614L149 589L144 564L140 540L135 516L131 493L126 470L121 447L117 423L114 400L113 376L114 353L120 330L129 307L142 285L159 264L180 245L202 227L226 211L251 196L275 181L298 167L320 152L340 137L359 122L378 105L396 88L415 70L435 52L457 35L481 19L507 5L535 -7L565 -17L597 -23L629 -28L662 -30L695 -30L728 -28L760 -25L792 -21L823 -17L854 -12L884 -7L915 -1L944 6L974 13L1003 21L1031 30L1059 40L1087 50L1115 61L1142 72L1170 84L1198 96L1227 108L1256 121L1286 134L1316 149L1345 165L1373 183L1399 202L1422 224L1440 246L1454 271L1462 296L1466 322L1464 349L1459 375L1449 400Z"/><path d="M1487 400L1476 426L1463 451L1449 476L1435 500L1421 523L1407 546L1393 569L1379 591L1364 614L1347 635L1327 656L1305 675L1279 692L1251 707L1219 719L1185 728L1150 735L1115 740L1080 742L1046 744L1014 746L983 749L955 752L927 757L901 765L874 774L848 784L820 796L791 808L760 820L727 831L693 841L658 848L621 854L584 857L546 858L508 857L470 853L432 848L394 840L357 831L322 819L287 806L255 790L224 772L197 752L173 730L152 707L135 682L121 656L111 630L103 603L97 577L92 551L88 525L85 500L82 475L79 450L77 425L76 400L76 375L80 350L87 326L98 302L112 279L130 258L152 238L176 219L201 202L227 186L253 171L277 156L300 141L321 125L341 109L359 91L377 72L396 52L416 32L438 12L462 -7L489 -23L518 -37L550 -49L584 -57L619 -61L654 -63L690 -63L725 -60L760 -56L794 -51L827 -45L860 -39L892 -33L925 -27L957 -21L989 -14L1020 -7L1052 2L1084 11L1115 21L1145 32L1175 44L1205 56L1235 70L1265 84L1294 99L1324 115L1353 133L1381 151L1408 171L1433 192L1455 215L1473 239L1487 265L1496 291L1501 318L1500 346L1495 373L1487 400Z"/><path d="M1524 400L1514 427L1502 454L1488 480L1473 505L1459 530L1444 554L1429 578L1414 602L1397 626L1379 648L1359 670L1335 690L1309 709L1279 725L1246 738L1211 748L1174 755L1136 760L1099 763L1063 765L1028 766L996 768L965 772L936 777L908 785L881 795L853 807L824 820L793 835L760 849L725 862L688 874L650 883L610 890L570 893L529 893L489 891L449 886L410 878L371 868L333 857L297 843L262 828L228 811L196 792L166 771L140 749L116 725L96 700L79 673L66 646L56 618L48 590L43 562L40 534L38 507L36 480L36 453L37 426L39 400L42 374L48 348L57 323L69 298L85 274L104 252L126 231L151 211L177 193L203 177L230 161L255 145L278 129L300 112L320 94L339 75L358 55L376 33L396 11L419 -11L443 -32L471 -51L502 -67L535 -80L571 -90L609 -95L647 -97L685 -96L723 -93L760 -87L796 -81L832 -74L866 -66L901 -60L935 -53L969 -47L1004 -41L1038 -35L1073 -27L1108 -19L1143 -9L1177 2L1210 14L1242 28L1273 43L1303 60L1333 78L1361 96L1389 116L1415 137L1441 159L1464 182L1485 207L1503 232L1517 259L1527 287L1533 315L1534 343L1531 372L1524 400Z"/><path d="M1559 400L1551 429L1541 457L1528 485L1514 511L1499 538L1483 563L1466 588L1449 613L1431 638L1411 661L1389 684L1364 705L1336 724L1305 741L1271 755L1235 766L1196 774L1157 780L1118 784L1080 786L1044 787L1010 790L977 793L947 799L917 807L888 818L858 831L827 846L795 862L760 879L723 894L683 907L642 918L599 925L556 929L513 929L470 925L428 918L387 908L348 896L309 882L272 866L236 849L202 831L168 811L137 790L108 767L81 743L57 717L37 690L20 662L8 633L-1 603L-7 573L-10 543L-11 514L-10 485L-7 456L-3 428L3 400L10 373L19 346L31 320L45 294L62 270L81 247L103 225L128 204L153 185L180 167L206 150L231 133L255 116L278 98L298 79L318 59L337 37L356 14L377 -10L400 -34L425 -57L454 -78L486 -96L521 -111L559 -122L598 -128L639 -131L680 -130L720 -126L760 -119L799 -112L836 -104L873 -96L909 -88L946 -81L982 -75L1019 -69L1057 -63L1095 -57L1133 -49L1171 -40L1208 -29L1244 -16L1279 -0L1312 17L1343 35L1372 56L1399 77L1425 100L1449 124L1472 148L1493 173L1512 199L1529 226L1543 254L1554 283L1561 312L1564 341L1564 371L1559 400Z"/></symbol></svg>
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#email-1">Skip to the signup</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Goated, back to top"><span data-goat="chill"></span>GOATED</a>
+    <nav aria-label="Sections"><a href="#scan">The scan</a><a href="#who">Who it's for</a><a href="#climb">Tiers</a><a href="#faq">FAQ</a></nav>
+    <a class="btn sm" href="#join" data-jump>Get early access</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h-hero">
+    <svg class="topo" viewBox="0 0 1200 900" aria-hidden="true"><use href="#topo"/></svg>
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="kicker" data-enter style="--i:0">For athletes, and anyone who moves</p>
+        <h1 id="h-hero" data-enter style="--i:0"><span>Score how you move.</span><span class="hl">Train like a GOAT.</span></h1>
+        <p class="lede" data-enter style="--i:1">A one-minute walk scan scores your mechanics out of 100.</p>
+        <div class="signup" id="join" data-enter style="--i:2">
+          <form novalidate data-signup>
+            <label for="email-1">Get early access</label>
+            <div class="signup-row">
+              <input id="email-1" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required aria-describedby="help-1">
+              <button class="btn" type="submit">Join the waitlist</button>
+            </div>
+            <p class="help" id="help-1" aria-live="polite"></p>
+            <ul class="ticks">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Free to join</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>One email at launch</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Video stays on your phone</li>
+            </ul>
+          </form>
+          <div class="done" role="status"><span data-goat="happy"></span><div><b>You're on the list.</b><span>We'll email you the day Goated is out.</span></div></div>
+        </div>
+      </div>
+
+      <div class="hero-demo" data-enter style="--i:2">
+        <div class="ruler" aria-hidden="true">
+          <span class="minor"></span>
+          <ol>
+            <li class="seg" style="--a:0;--b:45;--c:var(--t-kid)"><b>Kid</b></li>
+            <li class="seg" style="--a:45;--b:60;--c:var(--t-yearling)"><b>Yearling</b></li>
+            <li class="seg" style="--a:60;--b:75;--c:var(--t-billy)"><b>Billy</b></li>
+            <li class="seg" style="--a:75;--b:90;--c:var(--t-mountain)"><b>Mountain</b></li>
+            <li class="seg" style="--a:90;--b:100;--c:var(--t-goat)"><b>GOAT</b></li>
+          </ol>
+          <span class="end top">100</span><span class="end bot">0</span>
+          <div class="mark" data-mark style="--v:73;--o:1"><span><em data-mark-v>73</em><i></i></span></div>
+        </div>
+        <figure class="phone demo" data-demo="full" data-phase="result">
+          <div class="screen"><div class="status" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 46 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="22.5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="24.5" y="2.5" width="15" height="7" rx="1.5"/><rect x="44.5" y="4" width="1.5" height="4" rx=".75" opacity=".5"/></svg></div>
+            <div class="app">
+              <div class="pn p-scan" aria-hidden="true">
+                <canvas data-scan></canvas>
+                <div class="segs"><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="banner"><span data-goat="focus"></span><div><b data-cue>Come back</b><small data-sub>Normal pace. Lock in.</small></div></div>
+                <div class="readout"><span><small>Steps</small><b data-steps>0</b></span><span><small>Cadence</small><b data-cad>...</b></span><span><small>Points</small><b>33</b></span></div>
+              </div>
+              <div class="pn p-crunch" aria-hidden="true"><span data-goat="wow"></span><b>Crunching your walk</b><span class="cbar"><i data-cbar></i></span></div>
+              <div class="pn p-result">
+                <p class="r-when">Just now</p>
+                <div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86" fill="none" stroke="var(--app-track)" stroke-width="16"/><circle class="val" cx="100" cy="100" r="86" fill="none" stroke="var(--t-billy)" stroke-width="16" stroke-linecap="round" stroke-dasharray="540.35" stroke-dashoffset="145.9"/></svg><b data-num>73</b><span data-goat="happy"></span></div>
+                <span class="r-pill">Billy</span>
+                <div class="r-chips"><span>Potential 88</span><span>2 to Mountain Goat</span></div>
+                <div class="r-cards">
+                  <div style="--c:var(--mid);--s:67"><small>Foot direction</small><b>67</b><i></i><em>L 14° out, R 6° out</em></div>
+                  <div style="--c:var(--good);--s:78"><small>Knee tracking</small><b>78</b><i></i><em>L 7° in, R 2° in</em></div>
+                  <div style="--c:var(--mid);--s:67"><small>Hip drop</small><b>67</b><i></i><em>6° each side</em></div>
+                  <div style="--c:var(--bad);--s:34"><small>Arm swing</small><b>34</b><i></i><em>L 24 cm, R 14 cm</em></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="sr">A demo of the app: a walker is tracked as they walk back to the phone, then the result shows 73 out of 100, tier Billy, potential 88, with foot direction 67, knee tracking 78, hip drop 67 and arm swing 34.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="The scan in numbers">
+    <div class="wrap">
+      <dl class="spec">
+        <div><dt>Checks per scan</dt><dd>7</dd></div>
+        <div><dt>Body points tracked</dt><dd>33</dd></div>
+        <div><dt>Tiers to climb</dt><dd>Kid to GOAT</dd></div>
+        <div><dt>Video uploaded</dt><dd>Never</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" id="scan" aria-labelledby="h-scan">
+    <div class="wrap lab-grid">
+      <div class="stage">
+        <canvas data-stage aria-hidden="true"></canvas>
+        <div class="stage-read" aria-hidden="true"><div><b data-read-t>Foot direction</b><span data-read-v>L 14° out, R 6° out</span></div><small>Sample walker<br>live model</small></div>
+      </div>
+      <div>
+        <div class="head" style="margin-bottom:30px"><h2 id="h-scan">What the scan <span class="hl">sees.</span></h2><p>Thirty-three body points, tracked on your phone, turned into seven checks you can train.</p></div>
+        <ol class="checks" data-checks>
+          <li><button type="button" data-check="foot" aria-pressed="true"><span class="n">01</span><span class="t">Foot direction</span><span class="v">14° out</span><span class="d">Which way your feet point as they land.</span></button></li>
+          <li><button type="button" data-check="knee" aria-pressed="false"><span class="n">02</span><span class="t">Knee tracking</span><span class="v">7° in</span><span class="d">Whether your knees cave in over your feet.</span></button></li>
+          <li><button type="button" data-check="hip" aria-pressed="false"><span class="n">03</span><span class="t">Hip drop</span><span class="v">6°</span><span class="d">How far your pelvis dips on each step.</span></button></li>
+          <li><button type="button" data-check="stack" aria-pressed="false"><span class="n">04</span><span class="t">Head and trunk stack</span><span class="v">18° fwd</span><span class="d">Head over shoulders over hips.</span></button></li>
+          <li><button type="button" data-check="arms" aria-pressed="false"><span class="n">05</span><span class="t">Arm swing</span><span class="v">24 / 14 cm</span><span class="d">How far, and how evenly, your arms drive.</span></button></li>
+          <li><button type="button" data-check="sway" aria-pressed="false"><span class="n">06</span><span class="t">Trunk sway</span><span class="v">5°</span><span class="d">Side to side lean through the stride.</span></button></li>
+          <li><button type="button" data-check="rhythm" aria-pressed="false"><span class="n">07</span><span class="t">Rhythm</span><span class="v">111 spm</span><span class="d">Cadence, and how even your steps are.</span></button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bone" id="who" aria-labelledby="h-who">
+    <div class="wrap">
+      <div class="head"><h2 id="h-who">Built for athletes. Useful for everyone.</h2></div>
+      <ul class="who">
+        <li><h3>Runners</h3><p>Foot angle and hip drop repeat in every stride you take.</p><span class="tags"><span>Foot direction</span><span>Hip drop</span></span></li>
+        <li><h3>Lifters</h3><p>Knee tracking and posture carry into every squat and hinge.</p><span class="tags"><span>Knee tracking</span><span>Head and trunk stack</span></span></li>
+        <li><h3>Field and court</h3><p>Even arm drive and a steady rhythm before you add speed.</p><span class="tags"><span>Arm swing</span><span>Rhythm</span></span></li>
+        <li><h3>Everyday</h3><p>Stand taller, walk sharper and feel better on your feet.</p><span class="tags"><span>Overall score</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="how" aria-labelledby="h-how">
+    <div class="wrap">
+      <div class="head"><h2 id="h-how">One minute. <span class="hl">One hallway.</span></h2><p>Goated talks you through it out loud.</p></div>
+      <ol class="steps">
+        <li><span class="n">01</span><h3>Prop it up</h3><p>Phone upright at hip height, a clear path in front of it.</p>
+          <figure class="phone"><div class="screen"><div class="status" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 46 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="22.5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="24.5" y="2.5" width="15" height="7" rx="1.5"/><rect x="44.5" y="4" width="1.5" height="4" rx=".75" opacity=".5"/></svg></div><img src="img/setup.webp" width="780" height="1688" loading="lazy" alt="Set up your phone: prop it upright at hip height, clear a straight path, shorts or bare feet, good light."></div></figure></li>
+        <li><span class="n">02</span><h3>Walk away and back</h3><p>Normal pace. Turn when it tells you, then walk back.</p>
+          <figure class="phone demo" data-demo="scan" data-phase="scan"><div class="screen"><div class="status" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 46 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="22.5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="24.5" y="2.5" width="15" height="7" rx="1.5"/><rect x="44.5" y="4" width="1.5" height="4" rx=".75" opacity=".5"/></svg></div><div class="app"><div class="pn p-scan" aria-hidden="true">
+            <canvas data-scan></canvas><div class="segs"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="banner"><span data-goat="chill"></span><div><b data-cue>Come back</b><small data-sub>Normal pace. Lock in.</small></div></div>
+            <div class="readout"><span><small>Steps</small><b data-steps>0</b></span><span><small>Cadence</small><b data-cad>...</b></span><span><small>Points</small><b>33</b></span></div>
+          </div></div></div><figcaption class="sr">The app tracking a walker live as they come back toward the phone.</figcaption></figure></li>
+        <li><span class="n">03</span><h3>Get your numbers</h3><p>Every check scored, with the measurement behind it.</p>
+          <figure class="phone"><div class="screen"><div class="status" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 46 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="22.5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="24.5" y="2.5" width="15" height="7" rx="1.5"/><rect x="44.5" y="4" width="1.5" height="4" rx=".75" opacity=".5"/></svg></div><img src="img/report-pro-2.webp" width="780" height="1688" loading="lazy" alt="Score cards from a sample scan: hip drop 67, trunk sway 100, head and trunk stack 81, arm swing 34, rhythm 100, steps seen 15."></div></figure></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0" aria-labelledby="h-train">
+    <div class="wrap split">
+      <div class="shot">
+        <svg class="topo" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#topo"/></svg>
+        <figure class="phone"><div class="screen"><div class="status" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 46 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="22.5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="24.5" y="2.5" width="15" height="7" rx="1.5"/><rect x="44.5" y="4" width="1.5" height="4" rx=".75" opacity=".5"/></svg></div><img src="img/train.webp" width="780" height="1688" loading="lazy" alt="The Train tab: today's three drills, arm-swing marches, tape-line walk and single-leg stance, and the Straight Feet program."></div></figure>
+      </div>
+      <div>
+        <h2 id="h-train">Train your <span class="hl">weakest link.</span></h2>
+        <p class="lede" style="max-width:36ch">Ten minutes of drills a day, built from your scan. Rescan in a week.</p>
+        <ol class="list">
+          <li><span class="n">01</span><b>Daily drills</b><p>Three a day, aimed at your lowest checks.</p></li>
+          <li><span class="n">02</span><b>Programs</b><p>Two-week plans, like Straight Feet, for one problem at a time.</p></li>
+          <li><span class="n">03</span><b>Private by default</b><p>Your video is read on your phone and never uploaded.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bone" id="climb" aria-labelledby="h-climb">
+    <div class="wrap">
+      <div class="climb-head"><h2 id="h-climb">Climb from Kid to GOAT.</h2><p class="climb-note">Every scan moves you up the mountain. Rescan weekly and watch the line go up.</p></div>
+      <ol class="peak">
+        <li style="--h:30;--c:var(--t-kid)"><b>Kid</b><small>0 to 44</small></li>
+        <li style="--h:46;--c:var(--t-yearling)"><b>Yearling</b><small>45 to 59</small></li>
+        <li style="--h:62;--c:var(--t-billy)"><span class="you"><span class="long">Sample scan, </span>73</span><b>Billy</b><small>60 to 74</small></li>
+        <li style="--h:78;--c:var(--t-mountain)"><b>Mountain Goat</b><small>75 to 89</small></li>
+        <li style="--h:94;--c:var(--t-goat)"><span class="crown" data-goat="happy crown"></span><b>GOAT</b><small>90 and up</small></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" aria-labelledby="h-faq">
+    <div class="wrap">
+      <div class="head"><h2 id="h-faq">Questions</h2></div>
+      <div class="faq">
+        <details><summary>When does it come out?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>We're finishing it now. The waitlist hears first, with one email on the day it's out.</p></details>
+        <details><summary>Is it for athletes or beginners?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Both. Everyone gets the same seven checks, and your drills come from your own weakest ones.</p></details>
+        <details><summary>What do I need?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Your phone, a straight hallway or path of about 8 metres, shorts or bare feet so it can see your knees and feet, and decent light in front of you.</p></details>
+        <details><summary>Does my video get uploaded?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>No. Pose tracking runs on your phone. The video never leaves it.</p></details>
+        <details><summary>Is this medical advice?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>No. Goated is for moving better. If something hurts, see a professional.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="h-close">
+    <svg class="topo" viewBox="0 0 1200 900" aria-hidden="true"><use href="#topo"/></svg>
+    <div class="wrap close-grid">
+      <div>
+        <h2 id="h-close">Get Goated <span class="hl">first.</span></h2>
+        <p class="lede">Leave your email and hear the day it's out.</p>
+        <div class="signup">
+          <form novalidate data-signup>
+            <label for="email-2" class="sr">Your email</label>
+            <div class="signup-row">
+              <input id="email-2" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required aria-describedby="help-2">
+              <button class="btn" type="submit">Join the waitlist</button>
+            </div>
+            <p class="help" id="help-2" aria-live="polite"></p>
+          </form>
+          <div class="done" role="status"><span data-goat="happy"></span><div><b>You're on the list.</b><span>We'll email you the day Goated is out.</span></div></div>
+        </div>
+      </div>
+      <span class="goat-big" data-goat="happy crown"></span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Goated, back to top"><span data-goat="chill"></span>GOATED</a>
+    <p>Goated is in early development. Scores come from pose tracking on your own device and aren't medical advice. Your email, and the site that sent you here, go to a private Google Sheet and are only used to tell you about the launch.</p>
+    <nav aria-label="Footer"><a href="#join" data-jump>Join the waitlist</a><a href="#faq">FAQ</a></nav>
+  </div>
+</footer>
+
+<div class="dock" aria-hidden="true"><span>Get Goated first</span><a class="btn sm" href="#join" data-jump tabindex="-1">Join the waitlist</a></div>
+
+<script>requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('is-ready')))</script>
+<script>
+/* Goated scan renderer.
+   A clean gait model (the same numbers as the app's sample walker: feet 14 and 6 degrees out, knees 7 and 2 degrees in,
+   6 degree hip drop, head 18 degrees forward, arm swing 24 and 14 cm) drawn as a shaded mannequin with a tracked
+   skeleton, footprints on the floor and live measurements.
+   GoatedScan.create(canvas, 'phone' | 'stage') returns { frame(t, opts), reset(), resize() }. */
+(()=>{
+const DEG=Math.PI/180,TAU=Math.PI*2,RING=.95;
+const F2=108/120,SPEED=1.2*F2,TOE={L:14,R:6},VAL={L:7,R:2},DROP=.2*Math.tan(6*DEG),ARM={L:.13,R:.075},GROUND=.968;
+const smooth=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+const lerp=(a,b,k)=>a+(b-a)*k;
+const tok=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+// world metres: x to the walker's left (image right), y down, z away from the camera; hips at the origin
+function pose(t){
+  const ph=TAU*F2*t,W={},shZ=-.5*Math.tan(3*DEG),sway=.022*Math.sin(ph);
+  for(const s of ['L','R']){
+    const sg=s==='L'?1:-1,p=s==='L'?ph:ph+Math.PI,c=Math.cos(p),sw=Math.max(0,c),st=smooth(0,.35,-c);
+    const hx=.1*sg,hy=DROP*sw,z=-.3*Math.sin(p),ay=.88-.09*sw*sw,ax=hx*.95,a=TOE[s]*DEG,km=.44*Math.tan(VAL[s]*DEG)*st;
+    const d=[sg*Math.sin(a),-Math.cos(a)],heel=[ax-.05*d[0],ay+.06,z-.05*d[1]];
+    const az=shZ+sg*ARM[s]*Math.sin(ph);
+    Object.assign(W,{['hip'+s]:[hx,hy,0],['knee'+s]:[(hx+ax)/2-sg*km,(hy+ay)/2,z/2-.04-.06*sw],['ankle'+s]:[ax,ay,z],
+      ['heel'+s]:heel,['toe'+s]:[heel[0]+.2*d[0],heel[1],heel[2]+.2*d[1]],
+      ['sh'+s]:[.19*sg+sway,-.5,shZ],['el'+s]:[.215*sg+sway,-.22,(shZ+az)/2+.02],['wr'+s]:[.225*sg+sway,.04,az],
+      ['ear'+s]:[.075*sg+sway,-.68,shZ-.18*Math.tan(18*DEG)],['c'+s]:c});
+  }
+  W.head=[sway,-.715,shZ-.075];W.neck=[sway,-.565,shZ-.03];
+  W.pelvis=[(W.hipL[0]+W.hipR[0])/2,(W.hipL[1]+W.hipR[1])/2,0];
+  W.chest=[(W.shL[0]+W.shR[0])/2,-.5,shZ];
+  return W;
+}
+
+const BONES=[['shL','shR'],['shL','elL'],['elL','wrL'],['shR','elR'],['elR','wrR'],['shL','hipL'],['shR','hipR'],['hipL','hipR'],
+  ['hipL','kneeL'],['kneeL','ankleL'],['hipR','kneeR'],['kneeR','ankleR'],['ankleL','heelL'],['heelL','toeL'],['ankleL','toeL'],
+  ['ankleR','heelR'],['heelR','toeR'],['ankleR','toeR'],['neck','head']];
+const JOINTS=['shL','shR','elL','elR','wrL','wrR','hipL','hipR','kneeL','kneeR','ankleL','ankleR','toeL','toeR','neck'];
+
+function create(canvas,mode){
+  const ctx=canvas.getContext('2d');
+  const C={};
+  const readTokens=()=>{for(const k of ['scan-bg-top','scan-bg-bot','scan-floor','scan-floor-hi','body-hi','body-mid','body-lo','body-rim','body-sep','body-edge','floor-glow','scan-bone','joint','joint-ring',
+    'print','print-edge','lab-bg','lab-ink','lab-line','sweep','good','mid','bad','ref'])C[k]=tok('--'+k)};
+  readTokens();
+  let W=0,H=0,dpr=1,prints=[],trails={wrL:[],wrR:[],chest:[]},falls=[],lastC={L:1,R:1},lastT=-1;
+  function resize(){dpr=Math.min(2,window.devicePixelRatio||1);const r=canvas.getBoundingClientRect();W=Math.max(2,Math.round(r.width*dpr));H=Math.max(2,Math.round(r.height*dpr));if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}}
+  function reset(){prints=[];trails={wrL:[],wrR:[],chest:[]};falls=[];lastC={L:1,R:1};lastT=-1}
+
+  function camFor(o){
+    if(mode==='phone'){const f=.92*H;return {yaw:0,dist:o.dist,f,cx:W/2,cy:.53*H,camY:0}}
+    const f=1.72*H;return {yaw:o.yaw,dist:5,f,cx:W/2,cy:.32*H,camY:-.4};
+  }
+  function P(p,cam){const c=Math.cos(cam.yaw),s=Math.sin(cam.yaw),x=p[0]*c+p[2]*s,z=-p[0]*s+p[2]*c,d=cam.dist+z;return [cam.cx+cam.f*x/d,cam.cy+cam.f*(p[1]-cam.camY)/d,d,z]}
+  const px=v=>v*dpr;
+
+  function background(cam,travel){
+    const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,C['scan-bg-top']);g.addColorStop(1,C['scan-bg-bot']);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    ctx.lineWidth=px(1);
+    if(mode==='phone'){
+      // a hallway: floor lines that stay put while the walker comes toward the phone
+      for(let zc=1.2;zc<14;zc+=.6){const a=Math.max(0,1-zc/12);const y=cam.cy+cam.f*(GROUND-cam.camY)/zc;ctx.strokeStyle=C['scan-floor'];ctx.globalAlpha=.25+.75*a;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+      for(const x of [-1.15,1.15,-.6,.6,0]){const a=P([x,GROUND,-cam.dist+1],cam),b=P([x,GROUND,-cam.dist+14],cam);const gl=ctx.createLinearGradient(a[0],a[1],b[0],b[1]);gl.addColorStop(0,Math.abs(x)>1?C['scan-floor-hi']:C['scan-floor']);gl.addColorStop(1,'transparent');ctx.strokeStyle=gl;ctx.globalAlpha=1;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
+      ctx.globalAlpha=1;return;
+    }
+    // stage: a capture platform with rings, ticks and a grid that slides back at walking pace
+    const ring=(r,col,w)=>{ctx.beginPath();for(let i=0;i<=72;i++){const a=i/72*TAU,q=P([Math.cos(a)*r,GROUND,Math.sin(a)*r],cam);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])}ctx.strokeStyle=col;ctx.lineWidth=px(w);ctx.stroke()};
+    ctx.save();
+    const step=.3,off=travel%step;
+    for(let k=-4;k<=4;k++){
+      const z=k*step+off,half=Math.sqrt(Math.max(0,RING*RING-z*z));
+      const a=P([-half,GROUND,z],cam),b=P([half,GROUND,z],cam);ctx.strokeStyle=C['scan-floor'];ctx.globalAlpha=.6*(1-Math.abs(z)/RING);ctx.lineWidth=px(1);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+      const x=k*step,hz=Math.sqrt(Math.max(0,RING*RING-x*x));const c=P([x,GROUND,-hz],cam),d=P([x,GROUND,hz],cam);ctx.globalAlpha=.6*(1-Math.abs(x)/RING);ctx.beginPath();ctx.moveTo(c[0],c[1]);ctx.lineTo(d[0],d[1]);ctx.stroke();
+    }
+    ctx.globalAlpha=1;ring(RING,C['scan-floor-hi'],1.2);ring(RING*.55,C['scan-floor'],1);
+    for(let i=0;i<72;i++){const a=i/72*TAU,l=i%6?RING+.035:RING+.08,q=P([Math.cos(a)*RING,GROUND,Math.sin(a)*RING],cam),r=P([Math.cos(a)*l,GROUND,Math.sin(a)*l],cam);ctx.strokeStyle=C['scan-floor-hi'];ctx.lineWidth=px(1);ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(r[0],r[1]);ctx.stroke()}
+    ctx.restore();
+  }
+
+  function footShape(fp,cam,travel,t){
+    const dz=travel-fp.travel,heel=[fp.heel[0],GROUND,fp.heel[2]+dz],toe=[fp.toe[0],GROUND,fp.toe[2]+dz];
+    const age=t-fp.t;let a=Math.max(0,1-age/(mode==='phone'?3.2:2.2))*Math.min(1,age*6);if(mode==='stage')a*=1-smooth(.55,.9,Math.hypot(heel[0],heel[2]));if(a<=0)return null;
+    const dx=toe[0]-heel[0],dzz=toe[2]-heel[2],L=Math.hypot(dx,dzz),ux=dx/L,uz=dzz/L,nx=-uz,nz=ux,pts=[];
+    for(let i=0;i<=16;i++){const k=i/16*Math.PI;pts.push([heel[0]-ux*Math.sin(k)*.045+nx*Math.cos(k)*.045,heel[2]-uz*Math.sin(k)*.045+nz*Math.cos(k)*.045])}
+    for(let i=0;i<=16;i++){const k=Math.PI+i/16*Math.PI;pts.push([toe[0]+ux*Math.sin(k-Math.PI)*.04+nx*Math.cos(k)*.04,toe[2]+uz*Math.sin(k-Math.PI)*.04+nz*Math.cos(k)*.04])}
+    ctx.beginPath();pts.forEach((q,i)=>{const r=P([q[0],GROUND,q[1]],cam);i?ctx.lineTo(r[0],r[1]):ctx.moveTo(r[0],r[1])});ctx.closePath();
+    ctx.globalAlpha=a;ctx.fillStyle=C.print;ctx.fill();ctx.strokeStyle=C['print-edge'];ctx.lineWidth=px(1);ctx.stroke();ctx.globalAlpha=1;
+    return {heel,toe,a};
+  }
+
+  const off=document.createElement('canvas'),g=off.getContext('2d');
+  function shade(x0,y0,x1,y1){const gr=g.createLinearGradient(x0,y0,x1,y1);gr.addColorStop(0,C['body-hi']);gr.addColorStop(.45,C['body-mid']);gr.addColorStop(1,C['body-lo']);return gr}
+  function capsule(A,B,ra,rb,sep){
+    const ang=Math.atan2(B[1]-A[1],B[0]-A[0]);
+    g.beginPath();g.arc(A[0],A[1],ra,ang+Math.PI/2,ang+Math.PI*1.5);g.arc(B[0],B[1],rb,ang-Math.PI/2,ang+Math.PI/2);g.closePath();
+    let nx=-Math.sin(ang),ny=Math.cos(ang);if(nx+ny*.5>0){nx=-nx;ny=-ny}
+    const mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,r=Math.max(ra,rb);
+    g.fillStyle=shade(mx+nx*r,my+ny*r,mx-nx*r*.9,my-ny*r*.9);g.fill();
+    if(sep){g.strokeStyle=C['body-sep'];g.lineWidth=px(1.2);g.stroke()}
+  }
+  // torso cross-sections: [y, half width, half depth]
+  const TORSO=[[-.535,.13,.07],[-.505,.2,.09],[-.44,.205,.11],[-.35,.18,.118],[-.23,.158,.108],[-.12,.142,.098],[-.03,.155,.1],[.04,.172,.1],[.1,.15,.09],[.14,.085,.075]];
+  function torso(Wp,cam){
+    const L=[],R=[];
+    for(const[y,hw,hd]of TORSO){
+      const k=smooth(-.5,.04,y),cx=lerp(Wp.chest[0],Wp.pelvis[0],k),cz=lerp(Wp.chest[2],0,k),tilt=smooth(-.14,.06,y);
+      const yl=y+tilt*(Wp.hipL[1]-Wp.pelvis[1]),yr=y+tilt*(Wp.hipR[1]-Wp.pelvis[1]);
+      const pts=[P([cx+hw,yl,cz-hd],cam),P([cx+hw,yl,cz+hd],cam),P([cx-hw,yr,cz-hd],cam),P([cx-hw,yr,cz+hd],cam),P([cx,(yl+yr)/2,cz-hd*1.08],cam),P([cx,(yl+yr)/2,cz+hd*1.08],cam)];
+      let a=pts[0],b=pts[0];for(const q of pts){if(q[0]<a[0])a=q;if(q[0]>b[0])b=q}
+      L.push(a);R.push(b);
+    }
+    g.beginPath();g.moveTo(L[0][0],L[0][1]);
+    const curve=arr=>{for(let i=1;i<arr.length-1;i++){const m=[(arr[i][0]+arr[i+1][0])/2,(arr[i][1]+arr[i+1][1])/2];g.quadraticCurveTo(arr[i][0],arr[i][1],m[0],m[1])}g.lineTo(arr[arr.length-1][0],arr[arr.length-1][1])};
+    curve(L);const Rr=R.slice().reverse();g.lineTo(Rr[0][0],Rr[0][1]);curve(Rr);g.closePath();
+    const top=Math.min(...L.map(q=>q[1])),bot=Math.max(...L.map(q=>q[1]));
+    g.fillStyle=shade(L[2][0],top,R[6][0],bot);g.fill();
+  }
+  function body(Wp,cam){
+    if(off.width!==W||off.height!==H){off.width=W;off.height=H}
+    g.clearRect(0,0,W,H);
+    const Q={};for(const k in Wp)if(Array.isArray(Wp[k]))Q[k]=P(Wp[k],cam);
+    const Rw=(p,r)=>r*cam.f/p[2];
+    const parts=[];
+    const seg=(a,b,ra,rb,sep=true)=>{const A=typeof a==='string'?Q[a]:P(a,cam),B=typeof b==='string'?Q[b]:P(b,cam);parts.push({z:(A[3]+B[3])/2,draw:()=>capsule(A,B,Rw(A,ra),Rw(B,rb),sep)})};
+    for(const s of ['L','R']){
+      const kn=Wp['knee'+s],an=Wp['ankle'+s],calf=[lerp(kn[0],an[0],.3),lerp(kn[1],an[1],.3),lerp(kn[2],an[2],.3)+.012];
+      seg('hip'+s,'knee'+s,.088,.056);seg('knee'+s,calf,.054,.06,false);seg(calf,'ankle'+s,.058,.034,false);
+      seg('heel'+s,'toe'+s,.04,.03);
+      seg('sh'+s,'el'+s,.052,.04);seg('el'+s,'wr'+s,.04,.029);
+      const w=Wp['wr'+s],e=Wp['el'+s],dx=w[0]-e[0],dy=w[1]-e[1],dz=w[2]-e[2],l=Math.hypot(dx,dy,dz);
+      seg('wr'+s,[w[0]+dx/l*.075,w[1]+dy/l*.075,w[2]+dz/l*.075],.032,.036);
+    }
+    seg('neck',[Wp.head[0],Wp.head[1]+.075,Wp.head[2]+.01],.048,.044,false);
+    parts.push({z:(Q.shL[3]+Q.shR[3]+Q.hipL[3]+Q.hipR[3])/4-.06,draw:()=>torso(Wp,cam)});
+    parts.push({z:Q.head[3]-.03,draw:()=>{const r=Rw(Q.head,.1),h=Q.head;const gr=g.createRadialGradient(h[0]-r*.35,h[1]-r*.45,r*.1,h[0],h[1],r*1.2);gr.addColorStop(0,C['body-hi']);gr.addColorStop(.55,C['body-mid']);gr.addColorStop(1,C['body-lo']);g.beginPath();g.ellipse(h[0],h[1]+r*.04,r*.84,r*1.06,0,0,TAU);g.fillStyle=gr;g.fill()}});
+    // a soft pool of light on the floor under the walker
+    {const c=P([Wp.pelvis[0],GROUND,(Wp.ankleL[2]+Wp.ankleR[2])/2],cam),r=Rw(c,.5);const gr=ctx.createRadialGradient(c[0],c[1],0,c[0],c[1],r);gr.addColorStop(0,C['floor-glow']);gr.addColorStop(1,'transparent');ctx.save();ctx.translate(c[0],c[1]);ctx.scale(1,.32);ctx.translate(-c[0],-c[1]);ctx.fillStyle=gr;ctx.beginPath();ctx.arc(c[0],c[1],r,0,TAU);ctx.fill();ctx.restore()}
+    parts.sort((a,b)=>b.z-a.z).forEach(p=>p.draw());
+    ctx.save();ctx.shadowColor=C['body-rim'];ctx.shadowBlur=px(mode==='phone'?9:14);ctx.drawImage(off,0,0);ctx.restore();
+    // a crisp lit edge: the silhouette, shifted, cut out of itself
+    ctx.save();ctx.globalAlpha=.9;ctx.globalCompositeOperation='lighter';
+    g.save();g.globalCompositeOperation='source-in';g.fillStyle=C['body-edge'];g.fillRect(0,0,W,H);g.restore();
+    const edge=document.createElement('canvas');edge.width=W;edge.height=H;const e=edge.getContext('2d');e.drawImage(off,0,0);e.globalCompositeOperation='destination-out';e.drawImage(off,px(1.6),px(1.2));
+    ctx.drawImage(edge,0,0);ctx.restore();
+    return Q;
+  }
+
+  function skeleton(Q,glow){
+    ctx.save();ctx.lineCap='round';ctx.strokeStyle=C['scan-bone'];ctx.globalAlpha=.85;ctx.lineWidth=px(mode==='phone'?1.2:1.3);
+    if(glow){ctx.shadowColor=C['scan-bone'];ctx.shadowBlur=px(4)}
+    ctx.beginPath();for(const[a,b]of BONES){ctx.moveTo(Q[a][0],Q[a][1]);ctx.lineTo(Q[b][0],Q[b][1])}ctx.stroke();ctx.restore();
+    for(const k of JOINTS){const q=Q[k],r=px(mode==='phone'?2.4:2.8);ctx.beginPath();ctx.arc(q[0],q[1],r,0,TAU);ctx.fillStyle=C['scan-bg-bot'];ctx.fill();ctx.lineWidth=px(1.4);ctx.strokeStyle=C['joint-ring'];ctx.stroke();ctx.beginPath();ctx.arc(q[0],q[1],r*.42,0,TAU);ctx.fillStyle=C.joint;ctx.fill()}
+  }
+
+  function label(x,y,text,col,align='left'){
+    ctx.font=`500 ${px(mode==='phone'?10.5:12.5)}px "IBM Plex Mono",ui-monospace,monospace`;
+    const w=ctx.measureText(text).width+px(14),h=px(mode==='phone'?20:24);let bx=align==='left'?x:align==='right'?x-w:x-w/2;bx=Math.max(px(6),Math.min(W-w-px(6),bx));const by=Math.max(px(4),Math.min(H-h-px(4),y-h/2));
+    ctx.beginPath();ctx.roundRect(bx,by,w,h,px(6));ctx.fillStyle=C['lab-bg'];ctx.fill();ctx.strokeStyle=col||C['lab-line'];ctx.lineWidth=px(1);ctx.stroke();
+    ctx.fillStyle=C['lab-ink'];ctx.textBaseline='middle';ctx.fillText(text,bx+px(7),by+h/2+px(.5));
+    return [bx,by,w,h];
+  }
+  function leader(a,b,col){ctx.strokeStyle=col;ctx.lineWidth=px(1);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.beginPath();ctx.arc(a[0],a[1],px(2.2),0,TAU);ctx.fillStyle=col;ctx.fill()}
+  function dashed(a,b,col){ctx.save();ctx.setLineDash([px(4),px(4)]);ctx.strokeStyle=col;ctx.lineWidth=px(1.2);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.restore()}
+
+  function overlay(check,Wp,Q,cam,shown,travel,t){
+    const gold=C['scan-bone'],ref=C.ref;
+    if(check==='foot'){
+      for(const s of ['L','R']){const f=shown.filter(x=>x.s===s).pop();if(!f)continue;
+        const h=P(f.heel,cam),tt=P(f.toe,cam),fw=P([f.heel[0],GROUND,f.heel[2]-.32],cam);
+        dashed(h,fw,ref);ctx.strokeStyle=gold;ctx.lineWidth=px(2);ctx.beginPath();ctx.moveTo(h[0],h[1]);const ext=P([f.heel[0]+(f.toe[0]-f.heel[0])*1.5,GROUND,f.heel[2]+(f.toe[2]-f.heel[2])*1.5],cam);ctx.lineTo(ext[0],ext[1]);ctx.stroke();
+        ctx.beginPath();const sg=s==='L'?1:-1;for(let i=0;i<=12;i++){const a=i/12*TOE[s]*DEG,q=P([f.heel[0]+sg*Math.sin(a)*.22,GROUND,f.heel[2]-Math.cos(a)*.22],cam);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])}ctx.strokeStyle=gold;ctx.stroke();
+        label(ext[0]+(s==='L'?px(10):-px(10)),ext[1]+px(16),`${TOE[s]}° out`,gold,s==='L'?'left':'right');
+      }
+    }else if(check==='knee'){
+      for(const s of ['L','R']){const h=Q['hip'+s],a=Q['ankle'+s],k=Q['knee'+s];dashed(h,a,ref);
+        const m=[(h[0]+a[0])/2,(h[1]+a[1])/2];ctx.strokeStyle=gold;ctx.lineWidth=px(2);ctx.beginPath();ctx.moveTo(m[0],m[1]);ctx.lineTo(k[0],k[1]);ctx.stroke();
+        ctx.beginPath();ctx.arc(k[0],k[1],px(9),0,TAU);ctx.strokeStyle=gold;ctx.lineWidth=px(1.4);ctx.stroke();
+        const side=s==='L'?1:-1,lp=[k[0]+side*px(56),k[1]-px(6)];leader([k[0]+side*px(9),k[1]],[lp[0]-side*px(2),lp[1]],gold);label(lp[0],lp[1],`${VAL[s]}° in`,gold,s==='L'?'left':'right');
+      }
+    }else if(check==='hip'){
+      const a=P([Wp.hipL[0]+.16,Wp.hipL[1],Wp.hipL[2]],cam),b=P([Wp.hipR[0]-.16,Wp.hipR[1],Wp.hipR[2]],cam);
+      const hi=Wp.hipL[1]<Wp.hipR[1]?Wp.hipL:Wp.hipR,ra=P([Wp.hipL[0]+.16,hi[1],0],cam),rb=P([Wp.hipR[0]-.16,hi[1],0],cam);
+      dashed(ra,rb,ref);ctx.strokeStyle=gold;ctx.lineWidth=px(2.2);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+      const live=Math.round(Math.abs(Math.atan2(Wp.hipL[1]-Wp.hipR[1],.2))/DEG);
+      leader(a,[a[0]+px(30),a[1]-px(26)],gold);label(a[0]+px(32),a[1]-px(26),`drop ${live}°, peak 6°`,gold);
+    }else if(check==='stack'){
+      const ear=[(Wp.earL[0]+Wp.earR[0])/2,Wp.earL[1],Wp.earL[2]],e=P(ear,cam),sh=Q.chest,hp=Q.pelvis,g=P([Wp.pelvis[0],GROUND,0],cam),top=P([Wp.pelvis[0],-.86,0],cam);
+      dashed(top,g,ref);ctx.strokeStyle=gold;ctx.lineWidth=px(2);ctx.beginPath();ctx.moveTo(e[0],e[1]);ctx.lineTo(sh[0],sh[1]);ctx.lineTo(hp[0],hp[1]);ctx.stroke();
+      for(const q of [e,sh,hp]){ctx.beginPath();ctx.arc(q[0],q[1],px(5),0,TAU);ctx.fillStyle=gold;ctx.fill()}
+      leader(e,[e[0]+px(40),e[1]-px(20)],gold);label(e[0]+px(42),e[1]-px(20),'head 18° forward',gold);
+    }else if(check==='arms'){
+      for(const s of ['L','R']){const tr=trails['wr'+s];ctx.lineWidth=px(2);for(let i=1;i<tr.length;i++){const a=P(tr[i-1].p,cam),b=P(tr[i].p,cam);ctx.globalAlpha=i/tr.length;ctx.strokeStyle=gold;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}ctx.globalAlpha=1;
+        const w=Q['wr'+s],side=s==='L'?1:-1,lp=[w[0]+side*px(40),w[1]+px(26)];leader(w,lp,gold);label(lp[0],lp[1],`${s==='L'?24:14} cm`,gold,s==='L'?'left':'right')}
+    }else if(check==='sway'){
+      const tr=trails.chest;ctx.lineWidth=px(2);for(let i=1;i<tr.length;i++){const a=P(tr[i-1].p,cam),b=P(tr[i].p,cam);ctx.globalAlpha=i/tr.length;ctx.strokeStyle=gold;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}ctx.globalAlpha=1;
+      const top=P([0,-.62,Wp.chest[2]],cam),bot=P([0,.1,0],cam);dashed(top,bot,ref);
+      const c=Q.chest;leader(c,[c[0]+px(70),c[1]-px(30)],gold);label(c[0]+px(72),c[1]-px(30),'5° side to side',gold);
+    }else if(check==='rhythm'){
+      const y=H-px(44),x0=px(24),x1=W-px(24),span=2.6;ctx.strokeStyle=ref;ctx.lineWidth=px(1);ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();
+      for(const f of falls){const k=1-(t-f.t)/span;if(k<0||k>1)continue;const x=lerp(x0,x1,k),up=f.s==='L'?-1:1;ctx.strokeStyle=gold;ctx.lineWidth=px(2);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+up*px(12));ctx.stroke()}
+      label(x1,y-px(28),'111 steps a minute',gold,'right');
+    }
+  }
+
+  function trackBox(Q,t){
+    let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const k of [...JOINTS,'head','heelL','heelR']){const q=Q[k];x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1])}
+    const r=(x1-x0)*.12+px(6);x0-=r;x1+=r;y0-=(y1-y0)*.09;y1+=r*.5;const L=Math.min(px(14),(x1-x0)/4);
+    ctx.strokeStyle=C['scan-bone'];ctx.lineWidth=px(1.6);ctx.beginPath();
+    for(const[x,y,dx,dy]of [[x0,y0,1,1],[x1,y0,-1,1],[x0,y1,1,-1],[x1,y1,-1,-1]]){ctx.moveTo(x+dx*L,y);ctx.lineTo(x,y);ctx.lineTo(x,y+dy*L)}ctx.stroke();
+    // a sweep that runs down the walker every 1.8 s
+    const k=(t%1.8)/1.8,sy=lerp(y0,y1,k),g=ctx.createLinearGradient(0,sy-px(26),0,sy+px(2));g.addColorStop(0,'transparent');g.addColorStop(1,C.sweep);
+    ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=g;ctx.fillRect(x0,sy-px(26),x1-x0,px(28));ctx.fillStyle=C['scan-bone'];ctx.globalAlpha=.7;ctx.fillRect(x0,sy,x1-x0,px(1));ctx.restore();
+  }
+
+  // t: seconds of walking; opts: { dist, yaw, check, overlays }
+  function frame(t,o={}){
+    if(!W)resize();
+    if(t<lastT)reset();
+    const Wp=pose(t),travel=SPEED*t;
+    // heel strikes: a foot that has just landed leaves a print
+    for(const s of ['L','R']){const c=Wp['c'+s];if(lastT>=0&&lastC[s]>=0&&c<0){prints.push({s,t,travel,heel:Wp['heel'+s].slice(),toe:Wp['toe'+s].slice()});falls.push({s,t})}lastC[s]=c}
+    if(prints.length>12)prints.shift();if(falls.length>12)falls.shift();
+    for(const k of ['wrL','wrR','chest']){const tr=trails[k];tr.push({t,p:Wp[k].slice()});while(tr.length&&t-tr[0].t>1.1)tr.shift()}
+    lastT=t;
+    const cam=camFor(o);
+    background(cam,travel);
+    const shown=[];for(const f of prints){const r=footShape(f,cam,travel,t);if(r)shown.push({s:f.s,heel:r.heel,toe:r.toe})}
+    const Q=body(Wp,cam);
+    skeleton(Q,mode==='stage');
+    if(mode==='phone')trackBox(Q,t);
+    if(o.check)overlay(o.check,Wp,Q,cam,shown,travel,t);
+    return {steps:prints.length?falls.length:0};
+  }
+  return {frame,reset,resize,readTokens,stepsAt:t=>Math.floor(Math.max(0,t*F2*2-.25))};
+}
+window.GoatedScan={create,F2,SPEED};
+})();
+</script>
+<script>
+{
+function goat(mood='happy',extra=''){
+  // Gold direction: an angular ibex-style head, ivory with gold horns. Same signature as the app's goat(mood, extra).
+  const G='#f2b23e',GD='#a8731c',HN='#7a4f14',HR='#f6c35c',IV='#f1e9d8',IS='#ddd0b6',DK='#16130f';
+  const crown=extra.includes('crown')?`<path d="M78 40 84 14l11 14 5-18 5 18 11-14 6 26z" fill="${G}" stroke="${GD}" stroke-width="2.5" stroke-linejoin="round"/>`:'';
+  const slits=`<path d="M68 106l24 5-1 6-23-4zM132 106l-24 5 1 6 23-4z" fill="${DK}"/>`;
+  const ridges=[[78,52,66,46],[72,40,60,35],[64,29,53,26],[56,19,46,18]].map(([a,b,c,d])=>`<path d="M${a} ${b}L${c} ${d}M${200-a} ${b}L${200-c} ${d}"/>`).join('');
+  return `<svg class="goat ${mood} ${extra}" viewBox="0 0 200 210" aria-hidden="true">
+  <path d="M86 62C80 34 62 12 30 6c-5-1-6 4-2 6 22 12 34 30 38 54z" fill="${HN}"/><path d="M114 62c6-28 24-50 56-56 5-1 6 4 2 6-22 12-34 30-38 54z" fill="${HN}"/>
+  <path d="M86 62C80 34 62 12 30 6c18 10 30 26 36 52z" fill="#000" opacity=".25"/><path d="M114 62c6-28 24-50 56-56-18 10-30 26-36 52z" fill="#000" opacity=".25"/>
+  <g stroke="${HR}" stroke-width="3" stroke-linecap="round" fill="none">${ridges}</g>
+  ${crown}
+  <path d="M58 84 14 72 9 84l47 18z" fill="${IV}"/><path d="M142 84l44-12 5 12-47 18z" fill="${IS}"/>
+  <path d="M54 86 24 79l-3 6 32 11z" fill="${G}" opacity=".55"/><path d="M146 86l30-7 3 6-32 11z" fill="${G}" opacity=".55"/>
+  <path d="M62 60h76l14 34-14 58-18 36H80l-18-36-14-58z" fill="${IV}"/>
+  <path d="M100 60h38l14 34-14 58-18 36h-20z" fill="${IS}"/>
+  <path d="M100 70l9 12-9 12-9-12z" fill="${G}"/>
+  <path d="M100 96v52" stroke="${IS}" stroke-width="3"/>
+  <g class="m m-happy"><path d="M68 112q12-9 24 0M108 112q12-9 24 0" stroke="${DK}" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+  <g class="m m-chill">${slits}</g>
+  <g class="m m-focus">${slits}<path d="M66 96l26 8M134 96l-26 8" stroke="${DK}" stroke-width="5" stroke-linecap="round"/></g>
+  <g class="m m-wow"><circle cx="80" cy="111" r="7" fill="${DK}"/><circle cx="120" cy="111" r="7" fill="${DK}"/></g>
+  <path d="M80 150h40l6 22-26 16-26-16z" fill="${IS}"/>
+  <path d="M90 160l7 3-1 5-7-3zM110 160l-7 3 1 5 7-3z" fill="${DK}"/>
+  <path d="M86 186h28l-6 16-8 8-8-8z" fill="${IV}"/><path d="M100 186h14l-6 16-8 8z" fill="${IS}"/>
+</svg>`;
+}
+
+// mascots
+document.querySelectorAll('[data-goat]').forEach(el=>{const [mood,...x]=el.dataset.goat.split(' ');el.outerHTML=goat(mood,x.join(' ')).replace('<svg class="goat','<svg class="goat'+(el.className?' '+el.className:''))});
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// any "Join the waitlist" link: go to the hero form and put the cursor in it
+document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',e=>{
+  if(document.querySelector('.signup').classList.contains('is-done'))return;
+  e.preventDefault();const i=document.getElementById('email-1');
+  i.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+  setTimeout(()=>i.focus({preventScroll:true}),350);
+}));
+
+// signup -> Google Form
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLScaDorcWH0D0AkugTOdMVWv_K-2VEJuxcDsgLmQpW4GhH2gmA/formResponse';
+const qs=new URLSearchParams(location.search);
+let source=qs.get('ref')||qs.get('utm_source')||'';
+if(!source){try{source=document.referrer?new URL(document.referrer).hostname:'direct'}catch(_){source='direct'}}
+source=source.slice(0,60);
+const valid=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+const markDone=()=>{document.querySelectorAll('.signup').forEach(s=>s.classList.add('is-done'));document.body.classList.add('is-joined')};
+document.querySelectorAll('[data-signup]').forEach(form=>{
+  const input=form.querySelector('input'),help=form.querySelector('.help'),btn=form.querySelector('button');
+  input.addEventListener('input',()=>{if(input.getAttribute('aria-invalid')==='true'&&valid(input.value.trim())){input.setAttribute('aria-invalid','false');help.textContent=''}});
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const v=input.value.trim();
+    if(!valid(v)){input.setAttribute('aria-invalid','true');help.textContent=v?'That email looks incomplete. Check it reads like name@example.com.':'Type your email to join.';input.focus();return}
+    input.setAttribute('aria-invalid','false');btn.setAttribute('aria-busy','true');btn.disabled=true;help.textContent='Adding you…';
+    try{
+      await fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.1081222115':v,'entry.1460947634':source})});
+      markDone();
+      try{localStorage.setItem('goated.waitlist','1')}catch(_){}
+    }catch(err){help.textContent='That didn\'t go through. Check your connection and try again.'}
+    btn.disabled=false;btn.removeAttribute('aria-busy');
+  });
+});
+try{if(localStorage.getItem('goated.waitlist'))markDone()}catch(_){}
+
+// nav border once scrolled; phone join bar between the hero and the closing signup
+const nav=document.querySelector('.nav'),dock=document.querySelector('.dock'),hero=document.querySelector('.hero'),closeSec=document.querySelector('.close');
+let ticking=false;
+const onScroll=()=>{ticking=false;
+  nav.classList.toggle('is-stuck',scrollY>8);
+  dock.classList.toggle('is-on',hero.getBoundingClientRect().bottom<0&&closeSec.getBoundingClientRect().top>innerHeight&&!document.body.classList.contains('is-joined'));
+};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',onScroll,{passive:true});onScroll();
+
+// run a loop only while its element is on screen
+function whileVisible(el,step){
+  let raf=0,on=false;const loop=now=>{step(now);raf=on?requestAnimationFrame(loop):0};
+  new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on&&!raf)raf=requestAnimationFrame(loop)},{threshold:.15}).observe(el);
+}
+const ease=k=>1-Math.pow(1-k,3);
+const CUES=[[0,'Come back','Normal pace. Lock in.'],[1.5,'Lock in','Eyes up, arms loose.'],[2.8,'Nearly there','Keep it natural.'],[3.8,"That's a wrap",'Hold still.']];
+const T_SCAN=4.3,T_CRUNCH=1.3,T_RESULT=6.4,D0=6.6;
+
+// phone demos: a scan, then (in the hero) the crunch and the result, with the ruler beside it
+const mark=document.querySelector('[data-mark]'),markV=document.querySelector('[data-mark-v]');
+const setMark=(v,show)=>{if(!mark)return;mark.style.setProperty('--v',v);mark.style.setProperty('--o',show?1:0);markV.textContent=Math.round(v)};
+document.querySelectorAll('[data-demo]').forEach(fig=>{
+  const full=fig.dataset.demo==='full',cv=fig.querySelector('[data-scan]'),sc=GoatedScan.create(cv,'phone');
+  const q=s=>fig.querySelector(s),cue=q('[data-cue]'),sub=q('[data-sub]'),steps=q('[data-steps]'),cad=q('[data-cad]'),segs=[...fig.querySelectorAll('.segs i')];
+  const ring=q('.val'),num=q('[data-num]'),cbar=q('[data-cbar]');
+  const C=540.35;
+  new ResizeObserver(()=>sc.resize()).observe(cv);
+  let phase='',t0=performance.now();
+  const setPhase=p=>{if(p===phase)return;phase=p;fig.dataset.phase=p;
+    if(!full)return;
+    if(p==='result'){requestAnimationFrame(()=>{fig.classList.add('is-shown');ring.style.strokeDashoffset=C*(1-.73)});setMark(73,true)}
+    else{fig.classList.remove('is-shown');ring.style.transition='none';ring.style.strokeDashoffset=C;ring.getBoundingClientRect();ring.style.transition='';if(p==='scan')setMark(0,false)}
+  };
+  const drawScan=t=>{
+    const tw=Math.min(t,T_SCAN),r=sc.frame(tw,{dist:D0-GoatedScan.SPEED*tw});
+    const c=CUES.filter(x=>t>=x[0]).pop();if(cue.textContent!==c[1]){cue.textContent=c[1];sub.textContent=c[2]}
+    steps.textContent=r.steps;cad.textContent=r.steps>=3?'111':'...';
+    segs.forEach((s,i)=>s.classList.toggle('on',t/T_SCAN>i/5));
+  };
+  if(reduce){
+    if(full){fig.classList.add('is-shown');setPhase('result')}
+    else{setPhase('scan');for(let t=0;t<=2.4;t+=1/30)drawScan(t)}
+    return;
+  }
+  if(full)setPhase('scan');
+  const total=full?T_SCAN+T_CRUNCH+T_RESULT:T_SCAN+.7;
+  whileVisible(fig,now=>{
+    let t=(now-t0)/1000;if(t>total){t0=now;t=0}
+    if(t<T_SCAN||!full){setPhase('scan');drawScan(t)}
+    else if(t<T_SCAN+T_CRUNCH){setPhase('crunch');cbar.style.setProperty('--k',ease((t-T_SCAN)/T_CRUNCH))}
+    else{setPhase('result');num.textContent=Math.round(73*ease(Math.min(1,(t-T_SCAN-T_CRUNCH)/1.4)))}
+  });
+});
+
+// the lab: the live model, cycling through the seven checks
+const stageCv=document.querySelector('[data-stage]');
+if(stageCv){
+  const st=GoatedScan.create(stageCv,'stage');
+  const btns=[...document.querySelectorAll('[data-check]')],readT=document.querySelector('[data-read-t]'),readV=document.querySelector('[data-read-v]');
+  const VALS={foot:'L 14° out, R 6° out',knee:'L 7° in, R 2° in',hip:'6° each side',stack:'Head 18° forward',arms:'L 24 cm, R 14 cm',sway:'5° side to side',rhythm:'111 steps a minute'};
+  let check='foot',auto=true,last=performance.now(),t0=performance.now();
+  const pick=k=>{check=k;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.check===k));const b=btns.find(b=>b.dataset.check===k);readT.textContent=b.querySelector('.t').textContent;readV.textContent=VALS[k]};
+  const yaw=t=>(22+14*Math.sin(t*.32))*Math.PI/180;
+  const paint=()=>{st.reset();for(let t=0;t<=2.3;t+=1/30)st.frame(t,{yaw:yaw(t),check})};
+  new ResizeObserver(()=>{st.resize();if(reduce)paint()}).observe(stageCv);
+  btns.forEach(b=>b.addEventListener('click',()=>{auto=false;pick(b.dataset.check);if(reduce)paint()}));
+  if(!reduce)whileVisible(stageCv,now=>{
+    if(auto&&now-last>3600){last=now;pick(btns[(btns.findIndex(b=>b.dataset.check===check)+1)%btns.length].dataset.check)}
+    let t=(now-t0)/1000;if(t>120){t0=now;t=0}
+    st.frame(t,{yaw:yaw(t),check});
+  });
+}
+}
+</script>
+</body>
+</html>
