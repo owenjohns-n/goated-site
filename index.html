@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Goated: score how you move</title>
-<meta name="description" content="A one-minute walk scan that scores your movement out of 100, shows your weakest link and gives you drills to fix it. For athletes and anyone who moves. Join the waitlist.">
+<meta name="description" content="Walk toward your phone for a minute and Goated scores your movement out of 100, shows your weakest link and gives you drills to fix it. For athletes and anyone who moves. Join the waitlist.">
 <meta name="theme-color" content="#0b0a08">
 <link rel="canonical" href="https://joingoated.com/">
 <meta property="og:url" content="https://joingoated.com/">
@@ -107,6 +107,14 @@ h3{font-size:clamp(26px,2.2vw,34px)}
 .r-pill{margin-top:calc(var(--pw) * .025);background:var(--t-billy);color:var(--gold-ink);font:italic 800 calc(var(--pw) * .055)/1 var(--font-display);padding:calc(var(--pw) * .018) calc(var(--pw) * .04);border-radius:999px}
 .r-chips{display:flex;gap:calc(var(--pw) * .02);margin-top:calc(var(--pw) * .03)}
 .r-chips span{background:var(--app-card);border-radius:999px;padding:calc(var(--pw) * .018) calc(var(--pw) * .035);font-weight:700;font-size:calc(var(--pw) * .036)}
+.p-list{position:absolute;inset:0;padding:calc(var(--pw) * .06) calc(var(--pw) * .05) 0}
+.l-title{display:block;font:italic 800 calc(var(--pw) * .075)/1 var(--font-display)}
+.p-list .r-cards{margin-top:calc(var(--pw) * .04)}
+.r-cards .wide{grid-column:1 / -1}
+.l-fix{margin-top:calc(var(--pw) * .035);background:var(--app-card);border-radius:calc(var(--pw) * .04);padding:calc(var(--pw) * .04)}
+.l-fix small{display:block;font-size:calc(var(--pw) * .034);color:var(--night-soft)}
+.l-fix b{display:block;font:italic 800 calc(var(--pw) * .065)/1.1 var(--font-display);color:var(--gold)}
+.l-fix em{display:block;font-style:normal;font-size:calc(var(--pw) * .036);color:var(--night-ink);margin-top:calc(var(--pw) * .012)}
 .r-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--pw) * .025);width:100%;margin-top:calc(var(--pw) * .045)}
 .r-cards div{background:var(--app-card);border-radius:calc(var(--pw) * .04);padding:calc(var(--pw) * .035)}
 .r-cards small{display:block;font-size:calc(var(--pw) * .034);color:var(--night-soft)}
@@ -389,7 +397,7 @@ footer nav a:hover{color:var(--ink)}
               </div>
             </div>
           </div>
-          <figcaption class="sr">A demo of the app: a walker is tracked as they walk back to the phone, then the result shows 73 out of 100, tier Billy, potential 88, with foot direction 67, knee tracking 78, hip drop 67 and arm swing 34.</figcaption>
+          <figcaption class="sr">A demo of the app: a walker is tracked as they walk toward the phone, then the result shows 73 out of 100, tier Billy, potential 88, with foot direction 67, knee tracking 78, hip drop 67 and arm swing 34.</figcaption>
         </figure>
       </div>
     </div>
@@ -445,14 +453,26 @@ footer nav a:hover{color:var(--ink)}
       <ol class="steps">
         <li><span class="n">01</span><h3>Prop it up</h3><p>Phone upright at hip height, a clear path in front of it.</p>
           <figure class="phone"><div class="screen"><div class="status" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 46 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="22.5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="24.5" y="2.5" width="15" height="7" rx="1.5"/><rect x="44.5" y="4" width="1.5" height="4" rx=".75" opacity=".5"/></svg></div><img src="img/setup.webp" width="780" height="1688" loading="lazy" alt="Set up your phone: prop it upright at hip height, clear a straight path, shorts or bare feet, good light."></div></figure></li>
-        <li><span class="n">02</span><h3>Walk away and back</h3><p>Normal pace. Turn when it tells you, then walk back.</p>
+        <li><span class="n">02</span><h3>Walk toward it</h3><p>Start 8 metres back and walk up at normal pace. Three times.</p>
           <figure class="phone demo" data-demo="scan" data-phase="scan"><div class="screen"><div class="status" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 46 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="22.5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="24.5" y="2.5" width="15" height="7" rx="1.5"/><rect x="44.5" y="4" width="1.5" height="4" rx=".75" opacity=".5"/></svg></div><div class="app"><div class="pn p-scan" aria-hidden="true">
             <canvas data-scan></canvas><div class="segs"><i></i><i></i><i></i><i></i><i></i></div>
             <div class="banner"><span data-goat="chill"></span><div><b data-cue>Come back</b><small data-sub>Normal pace. Lock in.</small></div></div>
             <div class="readout"><span><small>Steps</small><b data-steps>0</b></span><span><small>Cadence</small><b data-cad>...</b></span><span><small>Points</small><b>33</b></span></div>
-          </div></div></div><figcaption class="sr">The app tracking a walker live as they come back toward the phone.</figcaption></figure></li>
+          </div></div></div><figcaption class="sr">The app tracking a walker live as they walk toward the phone.</figcaption></figure></li>
         <li><span class="n">03</span><h3>Get your numbers</h3><p>Every check scored, with the measurement behind it.</p>
-          <figure class="phone"><div class="screen"><div class="status" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 46 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="22.5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="24.5" y="2.5" width="15" height="7" rx="1.5"/><rect x="44.5" y="4" width="1.5" height="4" rx=".75" opacity=".5"/></svg></div><img src="img/report-pro-2.webp" width="780" height="1688" loading="lazy" alt="Score cards from a sample scan: hip drop 67, trunk sway 100, head and trunk stack 81, arm swing 34, rhythm 100, steps seen 15."></div></figure></li>
+          <figure class="phone"><div class="screen"><div class="status" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 46 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="22.5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="24.5" y="2.5" width="15" height="7" rx="1.5"/><rect x="44.5" y="4" width="1.5" height="4" rx=".75" opacity=".5"/></svg></div><div class="app"><div class="p-list">
+            <b class="l-title">All seven checks</b>
+            <div class="r-cards">
+              <div style="--c:var(--mid);--s:67"><small>Foot direction</small><b>67</b><i></i><em>L 14° out, R 6° out</em></div>
+              <div style="--c:var(--good);--s:78"><small>Knee tracking</small><b>78</b><i></i><em>L 7° in, R 2° in</em></div>
+              <div style="--c:var(--mid);--s:67"><small>Hip drop</small><b>67</b><i></i><em>6° each side</em></div>
+              <div style="--c:var(--good);--s:81"><small>Head and trunk</small><b>81</b><i></i><em>Head 18° forward</em></div>
+              <div style="--c:var(--bad);--s:34"><small>Arm swing</small><b>34</b><i></i><em>L 24 cm, R 14 cm</em></div>
+              <div style="--c:var(--good);--s:100"><small>Trunk sway</small><b>100</b><i></i><em>5° side to side</em></div>
+              <div class="wide" style="--c:var(--good);--s:100"><small>Rhythm</small><b>100</b><i></i><em>111 steps a minute, even left to right</em></div>
+            </div>
+            <div class="l-fix"><small>Fix first</small><b>Arm swing</b><em>Arm-swing marches, elbows driving back, 2 × 30 m.</em></div>
+          </div></div></div><figcaption class="sr">Score cards from a sample scan: foot direction 67, knee tracking 78, hip drop 67, head and trunk 81, arm swing 34, trunk sway 100, rhythm 100. Fix first: arm swing, with arm-swing marches.</figcaption></figure></li>
       </ol>
     </div>
   </section>
@@ -540,10 +560,11 @@ footer nav a:hover{color:var(--ink)}
    A clean gait model (the same numbers as the app's sample walker: feet 14 and 6 degrees out, knees 7 and 2 degrees in,
    6 degree hip drop, head 18 degrees forward, arm swing 24 and 14 cm) drawn as a shaded mannequin with a tracked
    skeleton, footprints on the floor and live measurements.
-   GoatedScan.create(canvas, 'phone' | 'stage') returns { frame(t, opts), reset(), resize() }. */
+   GoatedScan.create(canvas, 'phone' | 'stage') returns { frame(t, opts), reset(), resize() }.
+   Phone opts { side, dir, zs }: the walker crosses the frame side-on, as in the real scan. */
 (()=>{
 const DEG=Math.PI/180,TAU=Math.PI*2,RING=.95;
-const F2=108/120,SPEED=1.2*F2,TOE={L:14,R:6},VAL={L:7,R:2},DROP=.2*Math.tan(6*DEG),ARM={L:.13,R:.075},GROUND=.968;
+const F2=111/120,SPEED=1.2*F2,TOE={L:14,R:6},VAL={L:7,R:2},DROP=.2*Math.tan(6*DEG),ARM={L:.13,R:.075},GROUND=.968;
 const smooth=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 const lerp=(a,b,k)=>a+(b-a)*k;
 const tok=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -583,15 +604,23 @@ function create(canvas,mode){
   function reset(){prints=[];trails={wrL:[],wrR:[],chest:[]};falls=[];lastC={L:1,R:1};lastT=-1}
 
   function camFor(o){
+    if(mode==='phone'&&o.side){const f=.92*H;return {yaw:(o.dir>0?-1:1)*Math.PI/2,dist:o.dist||4,f,cx:W/2,cy:.5*H,camY:0,zs:o.zs||0,side:true}}
     if(mode==='phone'){const f=.92*H;return {yaw:0,dist:o.dist,f,cx:W/2,cy:.53*H,camY:0}}
     const f=1.72*H;return {yaw:o.yaw,dist:5,f,cx:W/2,cy:.32*H,camY:-.4};
   }
-  function P(p,cam){const c=Math.cos(cam.yaw),s=Math.sin(cam.yaw),x=p[0]*c+p[2]*s,z=-p[0]*s+p[2]*c,d=cam.dist+z;return [cam.cx+cam.f*x/d,cam.cy+cam.f*(p[1]-cam.camY)/d,d,z]}
+  function P(p,cam){const c=Math.cos(cam.yaw),s=Math.sin(cam.yaw),pz=p[2]+(cam.zs||0),x=p[0]*c+pz*s,z=-p[0]*s+pz*c,d=cam.dist+z;return [cam.cx+cam.f*x/d,cam.cy+cam.f*(p[1]-cam.camY)/d,d,z]}
   const px=v=>v*dpr;
 
   function background(cam,travel){
     const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,C['scan-bg-top']);g.addColorStop(1,C['scan-bg-bot']);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
     ctx.lineWidth=px(1);
+    if(mode==='phone'&&cam.side){
+      // side-on: floor bands across the frame and distance ticks that stay put while the walker crosses
+      for(const x of [-1.1,-.75,-.45,.45,.75,1.1,1.6,2.4,3.6,6]){const y=P([x,GROUND,0],cam)[1];const near=x<0;ctx.strokeStyle=Math.abs(x)===.45?C['scan-floor-hi']:C['scan-floor'];ctx.globalAlpha=near?1:Math.max(.2,1-x/7);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+      ctx.globalAlpha=1;ctx.strokeStyle=C['scan-floor-hi'];
+      for(let k=-8;k<=8;k++){const a=P([-.45,GROUND,k*.5-cam.zs],cam),b=P([-.6,GROUND,k*.5-cam.zs],cam);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
+      return;
+    }
     if(mode==='phone'){
       // a hallway: floor lines that stay put while the walker comes toward the phone
       for(let zc=1.2;zc<14;zc+=.6){const a=Math.max(0,1-zc/12);const y=cam.cy+cam.f*(GROUND-cam.camY)/zc;ctx.strokeStyle=C['scan-floor'];ctx.globalAlpha=.25+.75*a;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
@@ -730,6 +759,18 @@ function create(canvas,mode){
       const tr=trails.chest;ctx.lineWidth=px(2);for(let i=1;i<tr.length;i++){const a=P(tr[i-1].p,cam),b=P(tr[i].p,cam);ctx.globalAlpha=i/tr.length;ctx.strokeStyle=gold;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}ctx.globalAlpha=1;
       const top=P([0,-.62,Wp.chest[2]],cam),bot=P([0,.1,0],cam);dashed(top,bot,ref);
       const c=Q.chest;leader(c,[c[0]+px(70),c[1]-px(30)],gold);label(c[0]+px(72),c[1]-px(30),'5° side to side',gold);
+    }else if(check==='stride'){
+      const hs=shown.slice(-2);if(hs.length===2){const a=P(hs[0].heel,cam),b=P(hs[1].heel,cam);
+        ctx.strokeStyle=gold;ctx.lineWidth=px(2);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+        for(const q of [a,b]){ctx.beginPath();ctx.moveTo(q[0],q[1]-px(8));ctx.lineTo(q[0],q[1]+px(8));ctx.stroke()}
+        const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];leader(m,[m[0]+px(30),m[1]+px(30)],gold);label(m[0]+px(32),m[1]+px(30),'71 cm step',gold)}
+      const tr=trails.chest;if(tr.length>1){const q=Q.pelvis;leader(q,[q[0]-px(70),q[1]-px(40)],gold);label(q[0]-px(72),q[1]-px(40),'push-off 18°',gold,'right')}
+    }else if(check==='landing'){
+      const s=Wp.ankleL[2]<Wp.ankleR[2]?'L':'R',heel=Wp['heel'+s],toe=Wp['toe'+s];
+      const pl=P([Wp.pelvis[0],GROUND,0],cam),pv=Q.pelvis,h=P([heel[0],GROUND,heel[2]],cam),t2=P([toe[0],GROUND,toe[2]],cam);
+      dashed(pv,pl,ref);ctx.strokeStyle=gold;ctx.lineWidth=px(2);ctx.beginPath();ctx.moveTo(pl[0],pl[1]);ctx.lineTo(h[0],h[1]);ctx.stroke();
+      ctx.beginPath();ctx.arc(h[0],h[1],px(7),0,TAU);ctx.lineWidth=px(1.4);ctx.stroke();
+      leader(h,[h[0]+px(20),h[1]+px(34)],gold);label(h[0]+px(22),h[1]+px(34),'heel first, 15°',gold);void t2;
     }else if(check==='rhythm'){
       const y=H-px(44),x0=px(24),x1=W-px(24),span=2.6;ctx.strokeStyle=ref;ctx.lineWidth=px(1);ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();
       for(const f of falls){const k=1-(t-f.t)/span;if(k<0||k>1)continue;const x=lerp(x0,x1,k),up=f.s==='L'?-1:1;ctx.strokeStyle=gold;ctx.lineWidth=px(2);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+up*px(12));ctx.stroke()}
