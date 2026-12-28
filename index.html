@@ -12,10 +12,14 @@
 <meta property="og:image" content="https://joingoated.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Goated">
+<meta property="og:image:alt" content="Goated: Score how you move. Train like a GOAT. A phone scanning a walker.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Goated: score how you move">
 <meta property="og:description" content="A one-minute walk scan that scores your mechanics out of 100. Climb from Kid to GOAT.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Cpath d='M28 20C26 13 21 8 12 6c6 3 10 8 11 15zM36 20c2-7 7-12 16-14-6 3-10 8-11 15z' fill='%23f2b23e'/%3E%3Cpath d='M21 19h22l4 10-4 17-5 10H26l-5-10-4-17z' fill='%23f1e9d8'/%3E%3Cpath d='M32 22l3 4-3 4-3-4z' fill='%23f2b23e'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@1,700;1,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -103,7 +107,7 @@ h3{font-size:clamp(26px,2.2vw,34px)}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring .val{transition:stroke-dashoffset 1400ms var(--ease-out)}
 .ring b{position:absolute;inset:0;display:grid;place-items:center;font:italic 800 calc(var(--pw) * .25)/1 var(--font-display)}
-.ring .goat{position:absolute;right:-16%;bottom:-2%;width:40%;height:auto}
+.ring .goat{transform:none;position:absolute;right:-16%;bottom:-2%;width:40%;height:auto}
 .r-pill{margin-top:calc(var(--pw) * .025);background:var(--t-billy);color:var(--gold-ink);font:italic 800 calc(var(--pw) * .055)/1 var(--font-display);padding:calc(var(--pw) * .018) calc(var(--pw) * .04);border-radius:999px}
 .r-chips{display:flex;gap:calc(var(--pw) * .02);margin-top:calc(var(--pw) * .03)}
 .r-chips span{background:var(--app-card);border-radius:999px;padding:calc(var(--pw) * .018) calc(var(--pw) * .035);font-weight:700;font-size:calc(var(--pw) * .036)}
@@ -267,7 +271,7 @@ footer .brand{color:var(--ink);font-size:22px}
 footer .brand .goat{width:26px;height:28px}
 footer p{max-width:62ch}
 footer nav{display:flex;gap:20px}
-footer nav a{color:var(--ink-2);text-decoration:none}
+footer nav a{color:var(--ink-2);text-decoration:none;padding:11px 0;margin:-11px 0}
 footer nav a:hover{color:var(--ink)}
 
 .dock{display:none}
@@ -908,7 +912,7 @@ document.querySelectorAll('[data-demo]').forEach(fig=>{
   const ring=q('.val'),num=q('[data-num]'),cbar=q('[data-cbar]');
   const C=540.35;
   new ResizeObserver(()=>sc.resize()).observe(cv);
-  let phase='',t0=performance.now();
+  let phase='',t0=0,seen=-1e9;
   const setPhase=p=>{if(p===phase)return;phase=p;fig.dataset.phase=p;
     if(!full)return;
     if(p==='result'){requestAnimationFrame(()=>{fig.classList.add('is-shown');ring.style.strokeDashoffset=C*(1-.73)});setMark(73,true)}
@@ -928,6 +932,7 @@ document.querySelectorAll('[data-demo]').forEach(fig=>{
   if(full)setPhase('scan');
   const total=full?T_SCAN+T_CRUNCH+T_RESULT:T_SCAN+.7;
   whileVisible(fig,now=>{
+    if(now-seen>400)t0=now;seen=now; // back on screen: start the walk again, not halfway through
     let t=(now-t0)/1000;if(t>total){t0=now;t=0}
     if(t<T_SCAN||!full){setPhase('scan');drawScan(t)}
     else if(t<T_SCAN+T_CRUNCH){setPhase('crunch');cbar.style.setProperty('--k',ease((t-T_SCAN)/T_CRUNCH))}
