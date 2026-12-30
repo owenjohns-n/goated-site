@@ -171,7 +171,12 @@ h3{font-size:clamp(26px,2.2vw,34px)}
 .is-joined .close .lede{display:none}
 .done .goat{width:52px;height:55px;flex:none}
 .done b{display:block;font:italic 800 26px/1 var(--font-display);color:var(--gold-hi)}
-.done span,.follow{color:var(--ink-2)}
+.done span,.follow,.invite p{color:var(--ink-2)}
+.invite{display:grid;gap:10px}
+.invite p{font-size:var(--step--1);text-align:center}
+.invite .perk{color:var(--ink);font-size:var(--step-0);text-align:left}
+.invite .perk[hidden]{display:none}
+.done .invite b{display:inline;font:500 14px/1.4 var(--font-data);color:var(--ink);user-select:all;overflow-wrap:anywhere}
 .follow{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px}
 .follow a{padding:9px 0;color:var(--gold-hi);font-weight:600}
 .signup.is-done form{display:none}
@@ -343,6 +348,10 @@ footer nav a:hover{color:var(--ink)}
   .dock.is-on{transform:none}
   .dock span{font:italic 800 20px/1 var(--font-display)}
 }
+@media (max-width:360px){
+  .stage-read{bottom:12px}
+  .stage-read small{position:absolute;right:0;bottom:0}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:1ms!important;animation-duration:1ms!important}
@@ -387,7 +396,7 @@ footer nav a:hover{color:var(--ink)}
           </form>
           <div class="done">
             <div class="done-top" tabindex="-1"><span data-goat="happy"></span><div><b>You're on the list.</b><span>We'll email you the day Goated is out.</span></div></div>
-            <button class="btn" type="button" data-share>Share with a friend</button>
+            <div class="invite"><p class="perk" data-perk>Get 3 friends to join with your link and you get Pro free for a week.</p><button class="btn" type="button" data-share>Invite a friend</button><p>Your link: <b data-invite>joingoated.com</b></p></div>
             <p class="follow">Follow us on <a href="https://www.tiktok.com/@movegoated" target="_blank" rel="noopener">TikTok</a> <a href="https://www.instagram.com/movegoated/" target="_blank" rel="noopener">Instagram</a></p>
           </div>
         </div>
@@ -571,7 +580,7 @@ footer nav a:hover{color:var(--ink)}
           </form>
           <div class="done">
             <div class="done-top" tabindex="-1"><span data-goat="happy"></span><div><b>You're on the list.</b><span>We'll email you the day Goated is out.</span></div></div>
-            <button class="btn" type="button" data-share>Share with a friend</button>
+            <div class="invite"><p class="perk" data-perk>Get 3 friends to join with your link and you get Pro free for a week.</p><button class="btn" type="button" data-share>Invite a friend</button><p>Your link: <b data-invite>joingoated.com</b></p></div>
             <p class="follow">Follow us on <a href="https://www.tiktok.com/@movegoated" target="_blank" rel="noopener">TikTok</a> <a href="https://www.instagram.com/movegoated/" target="_blank" rel="noopener">Instagram</a></p>
           </div>
         </div>
@@ -584,7 +593,7 @@ footer nav a:hover{color:var(--ink)}
 <footer>
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Goated, back to top"><span data-goat="chill"></span>GOATED</a>
-    <p>Goated isn't out yet. Scores come from pose tracking on your own device and aren't medical advice. Your email, and the site that sent you here, go to a private Google Sheet and are only used to tell you about the launch. Questions, or want to come off the list? <a href="mailto:goatedwalkapp@gmail.com">goatedwalkapp@gmail.com</a></p>
+    <p>Goated isn't out yet. Scores come from pose tracking on your own device and aren't medical advice. Your email, your invite code, and the site or friend that sent you here go to a private Google Sheet. We only use them to tell you about the launch, count invites and send your free week. Questions, or want to come off the list? <a href="mailto:goatedwalkapp@gmail.com">goatedwalkapp@gmail.com</a></p>
     <nav aria-label="Footer"><a href="#join" data-jump data-joined="You're on the list">Join the waitlist</a><a href="#faq">FAQ</a></nav>
   </div>
 </footer>
@@ -595,7 +604,7 @@ footer nav a:hover{color:var(--ink)}
 <script>
 /* Goated scan renderer.
    A clean gait model (the same numbers as the app's sample walker: feet 14 and 6 degrees out, knees 7 and 2 degrees in,
-   6 degree hip drop, head 18 degrees forward, arm swing 24 and 14 cm) drawn as a shaded mannequin with a tracked
+   9 cm hip slide, head 18 degrees down, arm swing 24 and 14 cm) drawn as a shaded mannequin with a tracked
    skeleton, footprints on the floor and live measurements.
    GoatedScan.create(canvas, 'phone' | 'stage') returns { frame(t, opts), reset(), resize() }. */
 (() => {
@@ -1246,9 +1255,8 @@ footer nav a:hover{color:var(--ink)}
         ctx.moveTo(a[0], a[1]);
         ctx.lineTo(b[0], b[1]);
         ctx.stroke();
-        const live = Math.round(Math.abs(Math.atan2(Wp.hipL[1] - Wp.hipR[1], 0.2)) / DEG);
         leader(a, [a[0] + px(30), a[1] - px(26)], gold);
-        label(a[0] + px(32), a[1] - px(26), `drop ${live}°, peak 6°`, gold);
+        label(a[0] + px(32), a[1] - px(26), '9 cm side to side', gold);
       } else if (check === 'stack') {
         const ear = [(Wp.earL[0] + Wp.earR[0]) / 2, Wp.earL[1], Wp.earL[2]],
           e = P(ear, cam),
@@ -1271,7 +1279,7 @@ footer nav a:hover{color:var(--ink)}
           ctx.fill();
         }
         leader(e, [e[0] + px(40), e[1] - px(20)], gold);
-        label(e[0] + px(42), e[1] - px(20), 'head 18° forward', gold);
+        label(e[0] + px(42), e[1] - px(20), 'head 18° down', gold);
       } else if (check === 'arms') {
         for (const s of ['L', 'R']) {
           const tr = trails['wr' + s];
@@ -1477,6 +1485,10 @@ const qs=new URLSearchParams(location.search);
 let source=qs.get('ref')||qs.get('utm_source')||'';
 if(!source){try{source=document.referrer?new URL(document.referrer).hostname:'direct'}catch(_){source='direct'}}
 source=source.slice(0,60);
+// everyone who joins gets their own invite code. It goes in the sheet's Source column beside where they came from,
+// so searching the sheet for a code finds the person who owns it and every friend who used it
+let code='';try{code=localStorage.getItem('goated.invite')||''}catch(_){}
+if(!code)code='f-'+[...crypto.getRandomValues(new Uint8Array(6))].map(n=>'abcdefghjkmnpqrstuvwxyz23456789'[n%31]).join('');
 const valid=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 const markDone=()=>{document.querySelectorAll('.signup').forEach(s=>s.classList.add('is-done'));document.body.classList.add('is-joined');document.querySelectorAll('[data-joined]').forEach(a=>{a.textContent=a.dataset.joined})};
 document.querySelectorAll('[data-signup]').forEach(form=>{
@@ -1490,21 +1502,26 @@ document.querySelectorAll('[data-signup]').forEach(form=>{
     input.setAttribute('aria-invalid','false');btn.setAttribute('aria-busy','true');btn.disabled=true;say('Adding you…');
     const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),12000);
     try{
-      await fetch(FORM,{method:'POST',mode:'no-cors',signal:stop.signal,body:new URLSearchParams({'entry.1081222115':v,'entry.1460947634':source})});
+      await fetch(FORM,{method:'POST',mode:'no-cors',signal:stop.signal,body:new URLSearchParams({'entry.1081222115':v,'entry.1460947634':`${source}, invite code ${code}`})});
       say('');markDone();form.parentElement.querySelector('.done-top')?.focus({preventScroll:true});
-      try{localStorage.setItem('goated.waitlist','1')}catch(_){}
+      try{localStorage.setItem('goated.waitlist','1');localStorage.setItem('goated.invite',code)}catch(_){}
     }catch(err){say('That didn\'t go through. Check your connection and try again.',true)}
     clearTimeout(timer);
     btn.disabled=false;btn.removeAttribute('aria-busy');
   });
 });
-try{if(localStorage.getItem('goated.waitlist'))markDone()}catch(_){}
+// joined before invite codes: their code isn't in the sheet, so they share the plain friend link
+try{if(localStorage.getItem('goated.waitlist')){if(!localStorage.getItem('goated.invite'))code='friend';markDone()}}catch(_){}
+document.querySelectorAll('[data-invite]').forEach(b=>{b.textContent='joingoated.com/?ref='+code});
+// their invites can't be counted, so don't promise them the reward
+if(code==='friend')document.querySelectorAll('[data-perk]').forEach(p=>{p.hidden=true});
+
 
 // after signup: the phone's own share sheet, or copy the link where there isn't one
 document.querySelectorAll('[data-share]').forEach(b=>{const label=b.textContent;b.addEventListener('click',async()=>{
-  const url='https://joingoated.com/?ref=friend';
+  const url='https://joingoated.com/?ref='+code;
   if(navigator.share){try{await navigator.share({title:'Goated',text:'This scores how you walk out of 100. I just joined the list.',url});return}catch(e){if(e.name==='AbortError')return}}
-  try{await navigator.clipboard.writeText(url);b.textContent='Link copied'}catch(_){b.textContent='joingoated.com'}
+  try{await navigator.clipboard.writeText(url);b.textContent='Link copied'}catch(_){b.textContent='Copy the link below'}
   setTimeout(()=>{b.textContent=label},2500);
 })});
 
