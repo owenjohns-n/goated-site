@@ -13,26 +13,33 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="Goated">
-<meta property="og:image:alt" content="Goated: Score how you move. Train like a GOAT. A phone scanning a walker.">
+<meta property="og:image:alt" content="Goated: Score how you walk. Train like a GOAT. A phone scanning a walker.">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:title" content="Goated: score how you move">
+<meta property="og:title" content="Goated: score how you walk">
 <meta property="og:description" content="A one-minute walk scan that scores your mechanics out of 100. Climb from Kid to GOAT.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Cpath d='M28 20C26 13 21 8 12 6c6 3 10 8 11 15zM36 20c2-7 7-12 16-14-6 3-10 8-11 15z' fill='%23f2b23e'/%3E%3Cpath d='M21 19h22l4 10-4 17-5 10H26l-5-10-4-17z' fill='%23f1e9d8'/%3E%3Cpath d='M32 22l3 4-3 4-3-4z' fill='%23f2b23e'/%3E%3C/svg%3E">
 <link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@1,700;1,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/barlow-condensed-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/barlow-400.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/barlow-500.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-700.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-800-italic.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/plex-mono-400.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/plex-mono-500.woff2) format("woff2")}
 /* hallmark: custom (by request) | genre: atmospheric | shape: movement lab, product stage | signature: the live scan model and the score ruler beside it */
 /* critique: brass gold on warm black with one bone section, contour lines for the climb, data set in mono, every app screen a real capture */
 /* waive 47a: phone frames are drawn because the user asked for phone mockups */
 :root{
+  color-scheme:dark;
   --bg:#0b0a08; --bg-2:#110f0c; --panel:#15130f; --line:rgba(247,241,227,.09); --line-2:rgba(247,241,227,.16);
-  --ink:#f5efe2; --ink-2:#aea595; --ink-3:#7b7364;
+  --ink:#f5efe2; --ink-2:#aea595; --ink-3:#8a8171;
   --bone:#ece4d3; --bone-2:#e2d8c3; --bone-ink:#17130d; --bone-ink-2:#5b5244; --bone-line:rgba(23,19,13,.14);
   --gold:#f0ad3c; --gold-2:#d38f1f; --gold-hi:#ffd27a; --gold-ink:#170f03; --gold-soft:rgba(240,173,60,.12); --gold-line:rgba(240,173,60,.38); --topo:rgba(240,173,60,.13);
-  --good:#4ad48a; --mid:#f0a020; --bad:#ef4b3a;
+  --good:#4ad48a; --mid:#f0a020; --bad:#ef4b3a; --bad-ink:#ff7a69;
   --t-kid:#c9c4be; --t-yearling:#8fc1ff; --t-billy:#6fdc9e; --t-mountain:#ffc83d; --t-goat:#f0ad3c;
   --phone:#050505; --phone-edge:#34302a; --status:#000; --app-bg:#0b0b0d; --app-card:#18181c; --app-track:#25252a; --night-ink:#f7f4f1; --night-soft:#aaa29c; --glass:rgba(16,14,11,.78);
   --scan-bg-top:#15110b; --scan-bg-bot:#060504; --scan-floor:rgba(240,173,60,.14); --scan-floor-hi:rgba(240,173,60,.36);
@@ -153,15 +160,22 @@ h3{font-size:clamp(26px,2.2vw,34px)}
 .signup input{flex:1;min-width:0;min-height:50px;border:0;border-radius:10px;padding:0 16px;font:500 var(--step-0)/1 var(--font-body);color:var(--ink);background:transparent;outline:0}
 .signup input::placeholder{color:var(--ink-3)}
 .help{min-height:1.4em;margin-top:10px;font-weight:600;font-size:var(--step--1);color:var(--gold-hi)}
+.has-error .help{color:var(--bad-ink)}
+.has-error .signup-row,.has-error .signup-row:focus-within{border-color:var(--bad-ink);outline-color:color-mix(in srgb,var(--bad-ink) 35%,transparent)}
+.help:not(:empty)+.ticks{margin-top:12px}
 .ticks{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;padding:0;list-style:none;color:var(--ink-2);font-size:var(--step--1)}
 .ticks li{display:flex;align-items:center;gap:7px}
 .ticks svg{width:15px;height:15px;color:var(--gold)}
-.done{display:none;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--gold-line);border-radius:14px;padding:14px 18px;max-width:520px}
+.done{display:none;gap:16px;background:var(--panel);border:1px solid var(--gold-line);border-radius:14px;padding:18px;max-width:520px}
+.done-top{display:flex;align-items:center;gap:14px;outline:0}
+.is-joined .close .lede{display:none}
 .done .goat{width:52px;height:55px;flex:none}
 .done b{display:block;font:italic 800 26px/1 var(--font-display);color:var(--gold-hi)}
-.done span{color:var(--ink-2)}
+.done span,.follow{color:var(--ink-2)}
+.follow{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px}
+.follow a{padding:9px 0;color:var(--gold-hi);font-weight:600}
 .signup.is-done form{display:none}
-.signup.is-done .done{display:flex}
+.signup.is-done .done{display:grid}
 
 .hero-demo{display:flex;align-items:stretch;gap:clamp(14px,1.6vw,22px)}
 .hero-demo .phone{--pw:clamp(250px,23vw,300px)}
@@ -170,7 +184,7 @@ h3{font-size:clamp(26px,2.2vw,34px)}
 .ruler .seg{position:absolute;right:-2px;left:0;bottom:calc(var(--a) * 1%);height:calc((var(--b) - var(--a)) * 1%);display:flex;align-items:center;justify-content:flex-end;padding-right:16px;border-right:3px solid var(--c)}
 .ruler .seg+.seg{box-shadow:inset 0 -1px 0 var(--bg)}
 .ruler .seg b{font:italic 800 15px/1 var(--font-display);color:var(--c)}
-.ruler .end{position:absolute;right:12px;font:400 11px/1 var(--font-data);color:var(--ink-3)}
+.ruler .end{position:absolute;right:12px;font:400 12px/1 var(--font-data);color:var(--ink-3)}
 .ruler .end.top{top:-18px}.ruler .end.bot{bottom:-18px}
 .ruler .minor{position:absolute;top:0;bottom:0;right:4px;width:5px;background:repeating-linear-gradient(to top,var(--line-2) 0 1px,transparent 1px 5%)}
 .ruler .mark{position:absolute;inset:0;transform:translateY(calc((100 - var(--v,0)) * 1%));transition:transform 1400ms var(--ease-out)}
@@ -207,10 +221,9 @@ h3{font-size:clamp(26px,2.2vw,34px)}
 .checks .n{font:400 12px/1 var(--font-data);color:var(--ink-3)}
 .checks .t{font-weight:600;font-size:var(--step-1)}
 .checks .v{font:500 14px/1 var(--font-data);color:var(--ink-3)}
-.checks .d{grid-column:2 / 4;font-size:var(--step--1);color:var(--ink-3);display:none}
+.checks .d{grid-column:2 / 4;font-size:var(--step--1);color:var(--ink-3)}
 .checks button[aria-pressed=true]{color:var(--ink)}
 .checks button[aria-pressed=true] .n,.checks button[aria-pressed=true] .v{color:var(--gold)}
-.checks button[aria-pressed=true] .d{display:block}
 
 /* who it's for */
 .who{list-style:none;margin:0;padding:0;border-top:1px solid var(--bone-line)}
@@ -270,6 +283,7 @@ footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px
 footer .brand{color:var(--ink);font-size:22px}
 footer .brand .goat{width:26px;height:28px}
 footer p{max-width:62ch}
+footer p a{display:inline-block;padding:12px 0;margin:-12px 0;color:var(--ink-2)}
 footer nav{display:flex;gap:20px}
 footer nav a{color:var(--ink-2);text-decoration:none;padding:11px 0;margin:-11px 0}
 footer nav a:hover{color:var(--ink)}
@@ -279,14 +293,16 @@ footer nav a:hover{color:var(--ink)}
 .goat .m{display:none}
 .goat.happy .m-happy,.goat.chill .m-chill,.goat.focus .m-focus,.goat.wow .m-wow{display:inline}
 
-.js [data-enter]{opacity:0;transform:translateY(14px)}
-.js.is-ready [data-enter]{opacity:1;transform:none;transition:opacity 800ms var(--ease-out),transform 800ms var(--ease-out);transition-delay:calc(var(--i,0) * 70ms)}
+.js [data-enter]{opacity:0;transform:translateY(8px)}
+.js.is-ready [data-enter]{opacity:1;transform:none;transition:opacity 400ms var(--ease-out),transform 400ms var(--ease-out);transition-delay:calc(var(--i,0) * 50ms)}
 
 @media (max-width:1020px){
   .nav nav{display:none}
   .hero-grid{grid-template-columns:minmax(0,1fr)}
   .hero-demo{justify-content:center}
   .lab-grid,.split{grid-template-columns:minmax(0,1fr)}
+  .checks .d{display:none}
+  .checks.is-picked button[aria-pressed=true] .d{display:block}
   .split .shot{order:-1}
   .who li{grid-template-columns:minmax(0,1fr);gap:10px}
   .tags{justify-content:flex-start}
@@ -306,12 +322,21 @@ footer nav a:hover{color:var(--ink)}
   .ruler{width:64px}
   .ruler .seg b{display:none}
   .stage{aspect-ratio:4/5}
+  .sec{padding:52px 0}
+  .head{margin-bottom:26px}
+  .steps{gap:26px}
+  .steps li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;column-gap:20px}
+  .steps .phone{--pw:124px;grid-column:2;grid-row:1 / 4;margin-top:0}
+  .who li{padding:18px 0;gap:6px}
+  .who h3{font-size:30px}
+  .who .tags{display:none}
+  .split .phone{--pw:200px}
   .spec div{padding:20px 14px}
   .peak{gap:5px;height:300px}
   .peak li{padding:10px 6px 0}
   .peak b{font-size:17px}
-  .peak small{font-size:10.5px}
-  .peak .you{left:2px;font-size:11px}
+  .peak small{font-size:12px}
+  .peak .you{left:2px;font-size:12px}
   .peak .you .long{display:none}
   .peak .crown{width:44px;top:-54px;right:2px}
   .dock{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;justify-content:space-between;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:14px;background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line-2);backdrop-filter:blur(12px);box-shadow:0 20px 40px -10px var(--shadow);transform:translateY(140%);transition:transform 320ms var(--ease-out)}
@@ -334,7 +359,7 @@ footer nav a:hover{color:var(--ink)}
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Goated, back to top"><span data-goat="chill"></span>GOATED</a>
     <nav aria-label="Sections"><a href="#scan">The scan</a><a href="#who">Who it's for</a><a href="#climb">Tiers</a><a href="#faq">FAQ</a></nav>
-    <a class="btn sm" href="#join" data-jump>Get early access</a>
+    <a class="btn sm" href="#join" data-jump data-joined="You're on the list">Join the waitlist</a>
   </div>
 </header>
 
@@ -344,11 +369,11 @@ footer nav a:hover{color:var(--ink)}
     <div class="wrap hero-grid">
       <div class="hero-text">
         <p class="kicker" data-enter style="--i:0">For athletes, and anyone who moves</p>
-        <h1 id="h-hero" data-enter style="--i:0"><span>Score how you move.</span><span class="hl">Train like a GOAT.</span></h1>
+        <h1 id="h-hero" data-enter style="--i:0"><span>Score how you walk.</span><span class="hl">Train like a GOAT.</span></h1>
         <p class="lede" data-enter style="--i:1">A one-minute walk scan scores your mechanics out of 100.</p>
         <div class="signup" id="join" data-enter style="--i:2">
           <form novalidate data-signup>
-            <label for="email-1">Get early access</label>
+            <label for="email-1">Hear the day it's out</label>
             <div class="signup-row">
               <input id="email-1" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required aria-describedby="help-1">
               <button class="btn" type="submit">Join the waitlist</button>
@@ -360,7 +385,11 @@ footer nav a:hover{color:var(--ink)}
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Video stays on your phone</li>
             </ul>
           </form>
-          <div class="done" role="status"><span data-goat="happy"></span><div><b>You're on the list.</b><span>We'll email you the day Goated is out.</span></div></div>
+          <div class="done">
+            <div class="done-top" tabindex="-1"><span data-goat="happy"></span><div><b>You're on the list.</b><span>We'll email you the day Goated is out.</span></div></div>
+            <button class="btn" type="button" data-share>Share with a friend</button>
+            <p class="follow">Follow us on <a href="https://www.tiktok.com/@movegoated" target="_blank" rel="noopener">TikTok</a> <a href="https://www.instagram.com/movegoated/" target="_blank" rel="noopener">Instagram</a></p>
+          </div>
         </div>
       </div>
 
@@ -439,19 +468,7 @@ footer nav a:hover{color:var(--ink)}
     </div>
   </section>
 
-  <section class="sec bone" id="who" aria-labelledby="h-who">
-    <div class="wrap">
-      <div class="head"><h2 id="h-who">Built for athletes. Useful for everyone.</h2></div>
-      <ul class="who">
-        <li><h3>Runners</h3><p>Foot angle and hip control repeat in every stride you take.</p><span class="tags"><span>Foot direction</span><span>Hip control</span></span></li>
-        <li><h3>Lifters</h3><p>Knee tracking and posture carry into every squat and hinge.</p><span class="tags"><span>Knee tracking</span><span>Head position</span></span></li>
-        <li><h3>Field and court</h3><p>Arm swing and a steady rhythm before you add speed.</p><span class="tags"><span>Arm swing</span><span>Rhythm</span></span></li>
-        <li><h3>Everyday</h3><p>Stand taller, walk sharper, and see it in a number.</p><span class="tags"><span>Overall score</span></span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="sec" id="how" aria-labelledby="h-how">
+  <section class="sec" id="how" style="padding-top:0" aria-labelledby="h-how">
     <div class="wrap">
       <div class="head"><h2 id="h-how">One minute. <span class="hl">One hallway.</span></h2><p>Goated talks you through it out loud.</p></div>
       <ol class="steps">
@@ -481,7 +498,19 @@ footer nav a:hover{color:var(--ink)}
     </div>
   </section>
 
-  <section class="sec" style="padding-top:0" aria-labelledby="h-train">
+  <section class="sec bone" id="who" aria-labelledby="h-who">
+    <div class="wrap">
+      <div class="head"><h2 id="h-who">Built for athletes. Useful for everyone.</h2></div>
+      <ul class="who">
+        <li><h3>Runners</h3><p>Foot angle and hip control repeat in every stride you take.</p><span class="tags"><span>Foot direction</span><span>Hip control</span></span></li>
+        <li><h3>Lifters</h3><p>Knee tracking and posture carry into every squat and hinge.</p><span class="tags"><span>Knee tracking</span><span>Head position</span></span></li>
+        <li><h3>Field and court</h3><p>Arm swing and a steady rhythm before you add speed.</p><span class="tags"><span>Arm swing</span><span>Rhythm</span></span></li>
+        <li><h3>Everyday</h3><p>Stand taller, walk sharper, and see it in a number.</p><span class="tags"><span>Overall score</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-train">
     <div class="wrap split">
       <div class="shot">
         <svg class="topo" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#topo"/></svg>
@@ -503,11 +532,11 @@ footer nav a:hover{color:var(--ink)}
     <div class="wrap">
       <div class="climb-head"><h2 id="h-climb">Climb from Kid to GOAT.</h2><p class="climb-note">Your score sets your tier. Train, rescan weekly and climb.</p></div>
       <ol class="peak">
-        <li style="--h:30;--c:var(--t-kid)"><b>Kid</b><small>0 to 44</small></li>
-        <li style="--h:46;--c:var(--t-yearling)"><b>Yearling</b><small>45 to 59</small></li>
-        <li style="--h:62;--c:var(--t-billy)"><span class="you"><span class="long">Sample scan, </span>73</span><b>Billy</b><small>60 to 74</small></li>
-        <li style="--h:78;--c:var(--t-mountain)"><b>Mountain Goat</b><small>75 to 89</small></li>
-        <li style="--h:94;--c:var(--t-goat)"><span class="crown" data-goat="happy crown"></span><b>GOAT</b><small>90 and up</small></li>
+        <li style="--h:30;--c:var(--t-kid)"><b>Kid</b><small>0–44</small></li>
+        <li style="--h:46;--c:var(--t-yearling)"><b>Yearling</b><small>45–59</small></li>
+        <li style="--h:62;--c:var(--t-billy)"><span class="you"><span class="long">Sample scan, </span>73</span><b>Billy</b><small>60–74</small></li>
+        <li style="--h:78;--c:var(--t-mountain)"><b>Mountain Goat</b><small>75–89</small></li>
+        <li style="--h:94;--c:var(--t-goat)"><span class="crown" data-goat="happy crown"></span><b>GOAT</b><small>90+</small></li>
       </ol>
     </div>
   </section>
@@ -540,7 +569,11 @@ footer nav a:hover{color:var(--ink)}
             </div>
             <p class="help" id="help-2" aria-live="polite"></p>
           </form>
-          <div class="done" role="status"><span data-goat="happy"></span><div><b>You're on the list.</b><span>We'll email you the day Goated is out.</span></div></div>
+          <div class="done">
+            <div class="done-top" tabindex="-1"><span data-goat="happy"></span><div><b>You're on the list.</b><span>We'll email you the day Goated is out.</span></div></div>
+            <button class="btn" type="button" data-share>Share with a friend</button>
+            <p class="follow">Follow us on <a href="https://www.tiktok.com/@movegoated" target="_blank" rel="noopener">TikTok</a> <a href="https://www.instagram.com/movegoated/" target="_blank" rel="noopener">Instagram</a></p>
+          </div>
         </div>
       </div>
       <span class="goat-big" data-goat="happy crown"></span>
@@ -551,8 +584,8 @@ footer nav a:hover{color:var(--ink)}
 <footer>
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Goated, back to top"><span data-goat="chill"></span>GOATED</a>
-    <p>Goated is in early development. Scores come from pose tracking on your own device and aren't medical advice. Your email, and the site that sent you here, go to a private Google Sheet and are only used to tell you about the launch.</p>
-    <nav aria-label="Footer"><a href="#join" data-jump>Join the waitlist</a><a href="#faq">FAQ</a></nav>
+    <p>Goated isn't out yet. Scores come from pose tracking on your own device and aren't medical advice. Your email, and the site that sent you here, go to a private Google Sheet and are only used to tell you about the launch. Questions, or want to come off the list? <a href="mailto:goatedwalkapp@gmail.com">goatedwalkapp@gmail.com</a></p>
+    <nav aria-label="Footer"><a href="#join" data-jump data-joined="You're on the list">Join the waitlist</a><a href="#faq">FAQ</a></nav>
   </div>
 </footer>
 
@@ -1445,24 +1478,35 @@ let source=qs.get('ref')||qs.get('utm_source')||'';
 if(!source){try{source=document.referrer?new URL(document.referrer).hostname:'direct'}catch(_){source='direct'}}
 source=source.slice(0,60);
 const valid=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
-const markDone=()=>{document.querySelectorAll('.signup').forEach(s=>s.classList.add('is-done'));document.body.classList.add('is-joined')};
+const markDone=()=>{document.querySelectorAll('.signup').forEach(s=>s.classList.add('is-done'));document.body.classList.add('is-joined');document.querySelectorAll('[data-joined]').forEach(a=>{a.textContent=a.dataset.joined})};
 document.querySelectorAll('[data-signup]').forEach(form=>{
   const input=form.querySelector('input'),help=form.querySelector('.help'),btn=form.querySelector('button');
-  input.addEventListener('input',()=>{if(input.getAttribute('aria-invalid')==='true'&&valid(input.value.trim())){input.setAttribute('aria-invalid','false');help.textContent=''}});
+  const say=(text,bad)=>{help.textContent=text;form.classList.toggle('has-error',!!bad)};
+  input.addEventListener('input',()=>{if(input.getAttribute('aria-invalid')==='true'&&valid(input.value.trim())){input.setAttribute('aria-invalid','false');say('')}});
   form.addEventListener('submit',async e=>{
     e.preventDefault();
     const v=input.value.trim();
-    if(!valid(v)){input.setAttribute('aria-invalid','true');help.textContent=v?'That email looks incomplete. Check it reads like name@example.com.':'Type your email to join.';input.focus();return}
-    input.setAttribute('aria-invalid','false');btn.setAttribute('aria-busy','true');btn.disabled=true;help.textContent='Adding you…';
+    if(!valid(v)){input.setAttribute('aria-invalid','true');say(v?'That email looks incomplete. Check it reads like name@example.com.':'Type your email to join.',true);input.focus();return}
+    input.setAttribute('aria-invalid','false');btn.setAttribute('aria-busy','true');btn.disabled=true;say('Adding you…');
+    const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),12000);
     try{
-      await fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.1081222115':v,'entry.1460947634':source})});
-      markDone();
+      await fetch(FORM,{method:'POST',mode:'no-cors',signal:stop.signal,body:new URLSearchParams({'entry.1081222115':v,'entry.1460947634':source})});
+      say('');markDone();form.parentElement.querySelector('.done-top')?.focus({preventScroll:true});
       try{localStorage.setItem('goated.waitlist','1')}catch(_){}
-    }catch(err){help.textContent='That didn\'t go through. Check your connection and try again.'}
+    }catch(err){say('That didn\'t go through. Check your connection and try again.',true)}
+    clearTimeout(timer);
     btn.disabled=false;btn.removeAttribute('aria-busy');
   });
 });
 try{if(localStorage.getItem('goated.waitlist'))markDone()}catch(_){}
+
+// after signup: the phone's own share sheet, or copy the link where there isn't one
+document.querySelectorAll('[data-share]').forEach(b=>{const label=b.textContent;b.addEventListener('click',async()=>{
+  const url='https://joingoated.com/?ref=friend';
+  if(navigator.share){try{await navigator.share({title:'Goated',text:'This scores how you walk out of 100. I just joined the list.',url});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);b.textContent='Link copied'}catch(_){b.textContent='joingoated.com'}
+  setTimeout(()=>{b.textContent=label},2500);
+})});
 
 // nav border once scrolled; phone join bar between the hero and the closing signup
 const nav=document.querySelector('.nav'),dock=document.querySelector('.dock'),hero=document.querySelector('.hero'),closeSec=document.querySelector('.close');
@@ -1492,7 +1536,7 @@ document.querySelectorAll('[data-demo]').forEach(fig=>{
   const ring=q('.val'),num=q('[data-num]'),cbar=q('[data-cbar]');
   const C=540.35;
   let still=null;new ResizeObserver(()=>{sc.resize();still?.()}).observe(cv);
-  let phase='',t0=0,seen=-1e9;
+  let phase='',t0=0,seen=-1e9,plays=0;
   const setPhase=p=>{if(p===phase)return;phase=p;fig.dataset.phase=p;
     if(!full)return;
     if(p==='result'){requestAnimationFrame(()=>{fig.classList.add('is-shown');ring.style.strokeDashoffset=C*(1-.73)});setMark(73,true)}
@@ -1512,8 +1556,9 @@ document.querySelectorAll('[data-demo]').forEach(fig=>{
   if(full)setPhase('scan');
   const total=full?T_SCAN+T_CRUNCH+T_RESULT:T_SCAN+.7;
   whileVisible(fig,now=>{
+    if(full&&plays===2)return; // the hero demo plays twice, then rests on the score
     if(now-seen>400)t0=now;seen=now; // back on screen: start the walk again, not halfway through
-    let t=(now-t0)/1000;if(t>total){t0=now;t=0}
+    let t=(now-t0)/1000;if(t>total){if(full&&++plays===2)return;t0=now;t=0}
     if(t<T_SCAN||!full){setPhase('scan');drawScan(t)}
     else if(t<T_SCAN+T_CRUNCH){setPhase('crunch');cbar.style.setProperty('--k',ease((t-T_SCAN)/T_CRUNCH))}
     else{setPhase('result');num.textContent=Math.round(73*ease(Math.min(1,(t-T_SCAN-T_CRUNCH)/1.4)))}
@@ -1531,7 +1576,7 @@ if(stageCv){
   const yaw=t=>(22+14*Math.sin(t*.32))*Math.PI/180;
   const paint=()=>{st.reset();for(let t=0;t<=2.3;t+=1/30)st.frame(t,{yaw:yaw(t),check})};
   new ResizeObserver(()=>{st.resize();if(reduce)paint()}).observe(stageCv);
-  btns.forEach(b=>b.addEventListener('click',()=>{auto=false;pick(b.dataset.check);if(reduce)paint()}));
+  btns.forEach(b=>b.addEventListener('click',()=>{auto=false;b.closest('.checks').classList.add('is-picked');pick(b.dataset.check);if(reduce)paint()}));
   if(!reduce)whileVisible(stageCv,now=>{
     if(auto&&now-last>3600){last=now;pick(btns[(btns.findIndex(b=>b.dataset.check===check)+1)%btns.length].dataset.check)}
     let t=(now-t0)/1000;if(t>120){t0=now;t=0}
