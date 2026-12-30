@@ -176,6 +176,7 @@ h3{font-size:clamp(26px,2.2vw,34px)}
 .invite p{font-size:var(--step--1);text-align:center}
 .invite .perk{color:var(--ink);font-size:var(--step-0);text-align:left}
 .invite .perk[hidden]{display:none}
+.invite .perk a{color:var(--gold-hi);text-underline-offset:3px}
 .done .invite b{display:inline;font:500 14px/1.4 var(--font-data);color:var(--ink);user-select:all;overflow-wrap:anywhere}
 .follow{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px}
 .follow a{padding:9px 0;color:var(--gold-hi);font-weight:600}
@@ -396,7 +397,7 @@ footer nav a:hover{color:var(--ink)}
           </form>
           <div class="done">
             <div class="done-top" tabindex="-1"><span data-goat="happy"></span><div><b>You're on the list.</b><span>We'll email you the day Goated is out.</span></div></div>
-            <div class="invite"><p class="perk" data-perk>Get 3 friends to join with your link and you get Pro free for a week.</p><button class="btn" type="button" data-share>Invite a friend</button><p>Your link: <b data-invite>joingoated.com</b></p></div>
+            <div class="invite"><p class="perk" data-perk>Get 3 friends to join with your link and you get <a href="#pro" data-pro>Pro</a> free for a week.</p><button class="btn" type="button" data-share>Invite a friend</button><p>Your link: <b data-invite>joingoated.com</b></p></div>
             <p class="follow">Follow us on <a href="https://www.tiktok.com/@movegoated" target="_blank" rel="noopener">TikTok</a> <a href="https://www.instagram.com/movegoated/" target="_blank" rel="noopener">Instagram</a></p>
           </div>
         </div>
@@ -555,6 +556,7 @@ footer nav a:hover{color:var(--ink)}
       <div class="head"><h2 id="h-faq">Questions</h2></div>
       <div class="faq">
         <details><summary>When does it come out?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>We're finishing it now. The waitlist hears first, with one email on the day it's out.</p></details>
+        <details id="pro"><summary>What's in Pro?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Free gives you your score, your tier and the one check to fix first, with a drill for it. Pro is the paid version: all seven checks with their numbers, five training programs and all 21 drills.</p></details>
         <details><summary>Is it for athletes or beginners?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Both. Everyone gets the same seven checks, and your drills come from your own weakest ones.</p></details>
         <details><summary>What do I need?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Your phone, a straight hallway or path of about 25 feet, shorts or bare feet so it can see your knees and feet, and decent light in front of you.</p></details>
         <details><summary>Does my video get uploaded?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>No. Pose tracking runs on your phone. The video never leaves it.</p></details>
@@ -580,7 +582,7 @@ footer nav a:hover{color:var(--ink)}
           </form>
           <div class="done">
             <div class="done-top" tabindex="-1"><span data-goat="happy"></span><div><b>You're on the list.</b><span>We'll email you the day Goated is out.</span></div></div>
-            <div class="invite"><p class="perk" data-perk>Get 3 friends to join with your link and you get Pro free for a week.</p><button class="btn" type="button" data-share>Invite a friend</button><p>Your link: <b data-invite>joingoated.com</b></p></div>
+            <div class="invite"><p class="perk" data-perk>Get 3 friends to join with your link and you get <a href="#pro" data-pro>Pro</a> free for a week.</p><button class="btn" type="button" data-share>Invite a friend</button><p>Your link: <b data-invite>joingoated.com</b></p></div>
             <p class="follow">Follow us on <a href="https://www.tiktok.com/@movegoated" target="_blank" rel="noopener">TikTok</a> <a href="https://www.instagram.com/movegoated/" target="_blank" rel="noopener">Instagram</a></p>
           </div>
         </div>
@@ -1513,6 +1515,8 @@ document.querySelectorAll('[data-signup]').forEach(form=>{
 // joined before invite codes: their code isn't in the sheet, so they share the plain friend link
 try{if(localStorage.getItem('goated.waitlist')){if(!localStorage.getItem('goated.invite'))code='friend';markDone()}}catch(_){}
 document.querySelectorAll('[data-invite]').forEach(b=>{b.textContent='joingoated.com/?ref='+code});
+// "Pro" in the reward line opens the answer, not just the closed question
+document.querySelectorAll('[data-pro]').forEach(a=>a.addEventListener('click',()=>{document.querySelector('#pro').open=true}));
 // their invites can't be counted, so don't promise them the reward
 if(code==='friend')document.querySelectorAll('[data-perk]').forEach(p=>{p.hidden=true});
 
